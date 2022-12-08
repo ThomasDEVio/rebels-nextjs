@@ -1,0 +1,208 @@
+.header_container {
+  position: absolute;
+  width: 100%;
+  height: 72px;
+  top: 0px;
+  left: 0px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+
+  .header_wrapper {
+    max-width: 1170px;
+    width: 100%;
+    padding: 0px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo_bar {
+      max-width: 217px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      cursor: pointer;
+
+      .logo_img {
+        width: 54px;
+        height: 54px;
+      }
+    }
+
+    .menu_icon {
+      display: none;
+      z-index: 101;
+      padding: 0px !important;
+      cursor: pointer;
+
+      img {
+        width: 33px;
+      }
+    }
+
+    .nav_bar {
+      max-width: 620px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .nav_items {
+        max-width: 375px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  }
+
+  .wallet_btn {
+    width: 182px;
+    padding: 12px 20px;
+    background: #ffc000;
+    border: 1px solid #ffc000;
+    border-radius: 5px;
+    line-height: 16px;
+    color: black;
+
+    img {
+      margin-top: 5px;
+    }
+  }
+
+  .hide_items {
+    position: fixed;
+    width: 100%;
+    height: 0px;
+    top: 0px;
+    left: 0px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #222222;
+    overflow: hidden;
+    z-index: 1;
+    transition: 0.5s;
+
+    .hide_items_wrapper {
+      max-width: 320px;
+      width: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 35px;
+
+      .item {
+        width: 100%;
+        margin: 3px 30px;
+        padding: 10px 0px;
+        text-align: left;
+        text-decoration: none;
+        transition: 0.3s;
+        border-radius: 10px;
+        color: white;
+
+        button {
+          color: white;
+        }
+
+        &:hover {
+          background-color: grey;
+
+          button {
+            transition: 0.3s;
+            color: #ffc000 !important;
+          }
+        }
+      }
+    }
+
+    .hide_wallet_btn {
+      width: 100%;
+      margin: 13px 0px;
+      height: 40px;
+      border: 1px solid #ffc000;
+      box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+      border-radius: 5px;
+
+      &:hover {
+        background: #ffc000;
+        color: black;
+      }
+    }
+
+    .menu_foot_items {
+      width: 80%;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: center;
+
+      .menu_foot_item {
+        max-width: 97px;
+        width: 100%;
+        height: 32px;
+        margin: 0px 6px;
+        background: #ffc000;
+        border: solid 1px #ffc000;
+        border-radius: 5px;
+
+        &:hover {
+          background: #333333;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    background-color: #222222;
+
+    .header_wrapper {
+      .nav_bar {
+        width: auto;
+        display: none;
+      }
+
+      .menu_icon {
+        display: flex;
+      }
+    }
+
+    .hide_items {
+      display: flex;
+      height: 0px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header_container {
+    position: fixed;
+
+    .logo_bar {
+      justify-content: unset !important;
+
+      .logo_img {
+        width: 35px !important;
+        height: 35px !important;
+      }
+
+      .logo_text {
+        width: 70px;
+        margin-left: 16px;
+      }
+    }
+
+    .menu_icon {
+      img {
+        width: 18px !important;
+      }
+    }
+  }
+
+}

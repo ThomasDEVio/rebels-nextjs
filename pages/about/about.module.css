@@ -1,0 +1,194 @@
+.about_container {
+  display: flex;
+  justify-content: center;
+  padding: 0px 15px;
+}
+
+.about_wrapper {
+  max-width: 1147px;
+  width: 100%;
+  margin-top: 101px;
+}
+
+.rect_angle1 {
+  padding: 43px;
+  background: #222222;
+  opacity: 0.85;
+  border: 1px solid #FFC000;
+  color: #FFC000;
+  border-radius: 5px;
+}
+
+.text_block {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.text_wrapper {
+  max-width: 853px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 150px;
+  gap: 20px;
+}
+.pos_rel{
+  position: relative!important;
+}
+.span700 {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.lettersping {
+  letter-spacing: 0.035em!important;
+  line-height: 165%!important;
+  font-weight: 500!important;
+}
+
+.nft1_img {
+  position: absolute;
+  right: -76px;
+}
+
+.text_bar1 {
+  max-width: 383px;
+  width: 100%;
+}
+
+.text_bar2 {
+  max-width: 406px;
+  width: 100%;
+}
+
+.slider_body_mobile {
+  display: none;
+}
+
+.slider_block {
+  width: 100%;
+  margin-top: 53px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.slider_body {
+  width: 100%;
+  margin: 30px 0px 80px 0px;
+}
+
+.card_body {
+  position: relative;
+  height: 611px;
+  margin: 0px 12px;
+  background: #222222;
+  border: 1px solid #FFC000;
+  border-radius: 5px;
+  color: white;
+}
+
+.card_text {
+  padding: 6px 20px 40px 10px;
+  text-align: left;
+}
+
+.card_text h6{
+  font-weight: 500;
+}
+.nft_name {
+  color: #FFC000;
+  text-decoration: none;
+}
+
+.sub_name {
+  margin: 5px 0px 30px;
+}
+
+.social_item {
+  position: absolute;
+  bottom: 10px;
+  left: 10px
+}
+
+.text_mt61 {
+  margin-top: 61px;
+}
+
+@media(max-width:1180px) {
+  .about_container {
+    background: #222222;
+  }
+
+  .about_wrapper {
+    max-width: 90%;
+  }
+}
+
+@media(max-width:1024px) {
+  .text_mt61 {
+    margin: auto;
+    padding-top: 20px;
+  }
+
+  .rect_angle1 {
+    padding: 0px;
+    border: 0px;
+    text-align: center;
+    color: white;
+  }
+
+  .text_block {
+    background: #333333;
+    padding: 15px 28px;
+    margin-top: 26px;
+    border-radius: 5px;
+    text-align: left;
+  }
+
+  .text_wrapper {
+    flex-direction: column;
+    margin-right: auto;
+    max-width: unset;
+  }
+
+  .text_bar1,
+  .text_bar2 {
+    max-width: unset !important;
+  }
+
+  .nft1_img {
+    display: none;
+  }
+
+  .text {
+    padding-top: 20px;
+  }
+
+}
+
+@media(max-width:768px) {
+  .slider_body {
+    display: none;
+  }
+
+  .slider_body_mobile {
+    display: block;
+    width: 100%;
+    margin: 30px 0px 80px 0px;
+  }
+
+  .card_body {
+    height: auto;
+  }
+}
+
+@media(max-width:450px) {
+  .card_body {
+    height: 635px;
+  }
+}

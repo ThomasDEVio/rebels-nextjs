@@ -1,0 +1,36 @@
+.react-multiple-carousel__arrow--right,
+.react-multiple-carousel__arrow--left {
+  display: none !important;
+}
+
+.react-multi-carousel-dot-list {
+  bottom: auto !important;
+  margin-top: 21px !important;
+}
+
+.react-multi-carousel-dot button {
+  background: #919191;
+}
+
+.react-multi-carousel-dot--active button {
+  background-color: #FFC000 !important;
+}
+
+.colorffc{
+  color: #FFC000 !important;
+}
+.colorfff{
+  color: #fff !important;
+}
+.bgcolorFFC {
+  background: #FFC000!important;
+  color: #151414!important;
+}
+
+.bgcolor333 {
+  background: #333333!important;
+  color: #FFC000!important;
+}
+.cosmodal_className{
+  z-index: 999!important;
+}
