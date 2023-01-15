@@ -18,7 +18,7 @@
 
 # production
 /build
-
+/public/nft_images
 # misc
 .DS_Store
 *.pem

@@ -23,7 +23,7 @@ const ProgressBar = () => {
           color: `#FFC000`,
           fontSize: `20px`,
           textTransform: `uppercase`,
-        }} >Total Rebels staked</Typography>
+        }} >Total NFTs staked</Typography>
         <Box sx={{
           width: {
             sm: `80%`,
@@ -47,7 +47,7 @@ const ProgressBar = () => {
             height: `24px`,
             background: `#FFC000`,
             borderRadius: `50px`,
-            width: `45%`,
+            width: `0%`,
           }} >
             <Typography sx={{
               fontFamily: 'Montserrat',
@@ -57,7 +57,7 @@ const ProgressBar = () => {
               left: `50%`,
               transform: `translate(-50%,0)`,
               fontSize: `15px`,
-            }} >45%</Typography>
+            }} >0%</Typography>
           </Box>
         </Box>
       </Box>

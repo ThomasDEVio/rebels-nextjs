@@ -7,10 +7,10 @@ export default function WalletConnect() {
   const { connect, disconnect } = useWalletManager();
   const { status, error, address } = useWallet();
 
-  
+  // stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84
   return status === WalletConnectionStatus.Connected ? (
     <Button className={styles.wallet_btn} onClick={disconnect} >
-      <Typography variant="h6">{address.slice(30)}</Typography>
+      <Typography variant="h6">{address.substring(0,5)}...{address.substring(address.length - 9)}</Typography>
     </Button>
   ) : (
     <>

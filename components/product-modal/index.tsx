@@ -32,10 +32,6 @@ const subblockText = [
     text: "Legendary Cloak Burgundy",
   },
   {
-    name: "Belt",
-    text: "Legendary Cloak Burgundy",
-  },
-  {
     name: "Shirt",
     text: "Legendary Cloak Burgundy",
   },

@@ -34,3 +34,6 @@
 .cosmodal_className{
   z-index: 999!important;
 }
+a{
+  text-decoration: none;
+}

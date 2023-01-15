@@ -33,7 +33,7 @@ let classes = {
 let walletConnectMetadata = {
   name: "Rebels",
   description: "Rebels official website",
-  url: "https://thomasdev.io/rebels/marketplace",
+  url: "https://rebelsnft.net",
   icons: ["https://cosmodal.example.app/walletconnect.png"],
 };
 
@@ -52,7 +52,8 @@ export function ClientOnly({ children, ...delegated }) {
   if (!hasMounted) {
     return null;
   }
-  return <div {...delegated}>{children}</div>;
+  return <div >{children}</div>;
+  //return <div {...delegated}>{children}</div>;
 }
 
 function MyApp({ Component, pageProps }) {

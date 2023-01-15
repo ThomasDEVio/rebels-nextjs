@@ -37,14 +37,14 @@ const StakingData = () => {
             color: `#FFC000`,
             fontWeight: 600,
             textTransform: `uppercase`
-          }} >My staked Rebels</Typography>
+          }} >My staked NFTs</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
             fontSize: `22px`,
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >4 Rebels</Typography>
+          }} >0 NFTs</Typography>
         </Box>
         <Box sx={{
           width: {
@@ -68,14 +68,14 @@ const StakingData = () => {
             color: `#FFC000`,
             fontWeight: 600,
             textTransform: `uppercase`
-          }} >Fortnightly Earning</Typography>
+          }} >Daily Earnings</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
             fontSize: `22px`,
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >20 $rbl</Typography>
+          }} >0 $rbl</Typography>
         </Box>
         <Box sx={{
           width: {
@@ -98,7 +98,7 @@ const StakingData = () => {
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >100 $rbl</Typography>
+          }} >0 $rbl</Typography>
         </Box>
       </Box>
 
@@ -131,7 +131,7 @@ const StakingData = () => {
             fontSize: `13px`,
             color: `#FFC000`,
             textTransform: `uppercase`
-          }} >TOTAL REBELS STAKED</Typography>
+          }} >TOTAL NFTs STAKED</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
