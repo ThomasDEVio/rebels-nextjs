@@ -19,17 +19,17 @@ export default async function spendPointsForUser(wallet, pointsToSpend) {
 
   const hellcats = await prisma.hellcats.findMany({
     where: { owner: wallet },
-    orderBy: { points: "desc" },
+    orderBy: { points_balance: "desc" },
   });
   const hellhounds = await prisma.hellhounds.findMany({
     where: { owner: wallet },
-    orderBy: { points: "desc" },
+    orderBy: { points_balance: "desc" },
   });
-  const userNfts = hellcats.concat(hellhounds).sort((a, b) => b.points - a.points);
+  const userNfts = hellcats.concat(hellhounds).sort((a, b) => b.points_balance - a.points_balance);
 
   Object.keys(userNfts).forEach(async (key) => {
-    // console.log(userNfts[key]?.points);
-    totalPointsUserHasOnNfts += userNfts[key]?.points;
+    // console.log(userNfts[key]?.points_balance);
+    totalPointsUserHasOnNfts += userNfts[key]?.points_balance;
   });
   console.log(totalPointsUserHasOnNfts);
 

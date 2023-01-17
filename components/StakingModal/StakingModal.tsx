@@ -20,34 +20,17 @@ const style = {
 };
 
 const CustomModal = (props: any) => {
-  const { isOpenModal, closeModal, isModalStake, handleStaking, handleUnStaking, handleStakeAll, handleUnstakeAll } = props;
+  const { isOpenModal, closeModal, isModalStake } = props;
   useEffect(() => {
     //close modal after 2 seconds
     if (isModalStake.isStake || isModalStake.isUnStake || isModalStake.isStakeAll || isModalStake.isUnStakeAll) {
       const timer = setTimeout(() => {
         closeModal();
-      }, 2000);
+      }, 1000);
       return () => clearTimeout(timer);
     }
   }, [isModalStake, closeModal]);
-  const handleClick = () => {
-    if (isModalStake.isStake) {
-      console.log("111");
-      handleStaking();
-    }
-    if (isModalStake.isUnStake) {
-      console.log("222");
-      handleUnStaking();
-    }
-    if (isModalStake.isStakeAll) {
-      console.log("333");
-      handleStakeAll();
-    }
-    if (isModalStake.isUnStakeAll) {
-      console.log("444");
-      handleUnstakeAll();
-    }
-  };
+  
 
   return (
     <Modal
@@ -77,17 +60,17 @@ const CustomModal = (props: any) => {
               `your nft has been staked
             Successfully`}
             {isModalStake.isStakeAll &&
-              `your nft has been staked
+              `your nfts have been staked
             Successfully`}
             {isModalStake.isUnStake &&
               `your nft has been unstaked
             Successfully`}
             {isModalStake.isUnStakeAll &&
-              `your nft has been unstaked
+              `your nfts have been unstaked
             Successfully`}
           </Typography>
           <Box sx={{ display: `flex`, justifyContent: `center` }}>
-            <Box
+            {/* <Box
               onClick={handleClick}
               component={`button`}
               sx={{
@@ -105,7 +88,7 @@ const CustomModal = (props: any) => {
               }}
             >
               continue to wallet
-            </Box>
+            </Box> */}
           </Box>
         </Box>
       </Fade>

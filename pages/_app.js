@@ -8,7 +8,7 @@ import thunk from "redux-thunk";
 import { theme } from "../theme/index";
 import rootReducer from "../redux";
 import "../styles/index.css";
-// import Script from "next/script";
+import Script from "next/script";
 // import { WalletContextProvider } from "../components/walletContext";
 import Header from "../components/header";
 import "../styles/globals.css";
@@ -52,7 +52,7 @@ export function ClientOnly({ children, ...delegated }) {
   if (!hasMounted) {
     return null;
   }
-  return <div >{children}</div>;
+  return <div>{children}</div>;
   //return <div {...delegated}>{children}</div>;
 }
 
@@ -64,10 +64,17 @@ function MyApp({ Component, pageProps }) {
       <Head>
         <title>Rebels</title>
         <meta name="description" content="Rebels official website" />
-        <link rel="icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.png"} />
+        <link rel="apple-touch-icon" sizes="180x180" href={process.env.NEXT_PUBLIC_PREFIX + "/apple-touch-icon.png?v=1"} />
+        <link rel="icon" type="image/png" sizes="32x32" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-32x32.png?v=1"} />
+        <link rel="icon" type="image/png" sizes="16x16" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-16x16.png?v=1"} />
+        <link rel="manifest" href={process.env.NEXT_PUBLIC_PREFIX + "/site.webmanifest?v=1"} />
+        <link rel="mask-icon" href={process.env.NEXT_PUBLIC_PREFIX + "/safari-pinned-tab.svg?v=1"} color="#5bbad5" />
+        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"}/>
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="theme-color" content="#ffffff" ></meta>
       </Head>
 
-      {/* <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" /> */}
+      <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
 
       <WalletManagerProvider
         defaultChainId={ChainInfoID.Stargaze1}

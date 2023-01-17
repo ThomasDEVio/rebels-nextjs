@@ -6,11 +6,13 @@ import StakingData from '../../components/StakingData/StakingData'
 import CustomFilter from '../../components/CustomFilter/CustomFilter'
 import CustomSort from '../../components/CustomSort/CustomSort'
 import { ProductModal } from '../../components'
-
 import './marketplace.module.scss'
+import { useWallet } from "@noahsaso/cosmodal";
+
 
 const Marketplace = () => {
-  const [isOpenModal, setOpen] = useState(false);
+  const { address } = useWallet();
+  let wallet = address;  const [isOpenModal, setOpen] = useState(false);
   const [nftLists, setNftLists] = useState<any[]>([
     { id: 0, name: `NO. 1`, img: `assets/images/team1.png`, price: 300, type: 'Rebels' },
     { id: 1, name: `NO. 2`, img: `assets/images/team2.png`, price: 500, type: `Rebels` },
@@ -72,7 +74,7 @@ const Marketplace = () => {
           textTransform: `uppercase`
         }} >marketplace</Typography>
         <ProgressBar />
-        <StakingData />
+        <StakingData wallet={wallet} />
         <Box>
           <Box sx={{
             width: `100%`,

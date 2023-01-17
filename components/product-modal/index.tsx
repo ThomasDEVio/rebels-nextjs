@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import "./product.module.scss";
 import { Typography } from "@mui/material";
 import CheckModal from "../checkout-modal";
-import Image from "next/future/image";
+import Image from "next/image";
 import exit from "../../public/assets/images/exit.png";
 import close from "../../public/assets/images/close-btn.png";
 import styles from "./product.module.scss";
@@ -81,7 +81,7 @@ export default function ProductModal(props: any) {
             <Box className={styles.modal_wrapper}>
               <div className={styles.hidden_block}>
                 <Box className={styles.hidden_title_bar}>
-                  <Image alt="" className={styles.close_btn} onClick={() => setOpen(false)} src={exit} />
+                  <Image alt="" className={styles.close_btn} onClick={() => setOpen(false)} src={exit} width={14} height={13} />
                   <Typography variant="h3">BUY NOW-REBEL #4232</Typography>
                 </Box>
                 <Box className={styles.hidden_block_wrapper}>
@@ -114,7 +114,7 @@ export default function ProductModal(props: any) {
                     }}
                   >
                     <Typography variant="h2">BUY NOW</Typography>
-                    <Image alt="Close" className={styles.close_btn} onClick={() => setOpen(false)} src={close} />
+                    <Image alt="Close" className={styles.close_btn} onClick={() => setOpen(false)} src={close}  width={14} height={14}/>
                   </Box>
                   <Box className={styles.rectangle150}>
                     <Box sx={{ textAlign: "center" }}>

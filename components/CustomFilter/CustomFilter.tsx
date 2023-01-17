@@ -90,6 +90,8 @@ const CustomFilter = (props: any) => {
         <Box
           component={`img`}
           src={`assets/images/filter.png`}
+          width={16}
+          height={12}
         />
         <Typography sx={{
           fontFamily: 'Montserrat',

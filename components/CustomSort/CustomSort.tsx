@@ -40,6 +40,8 @@ const CustomSort = (props: any) => {
       <Box
         component={`img`}
         src={`assets/images/sort.png`}
+        width={16}
+        height={15}
       />
       <Typography sx={{
         fontFamily: 'Montserrat',

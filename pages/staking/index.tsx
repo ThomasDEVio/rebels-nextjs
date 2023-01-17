@@ -6,57 +6,18 @@ import StakingModal from "../../components/StakingModal/StakingModal";
 import "./staking.module.scss";
 
 import { useWallet } from "@noahsaso/cosmodal";
+import fetchAllNFTs from "../../libs/fetchAllNFTs";
+import stakeNFTs from "../../libs/stakeNFTsHelper";
+import unstakeNFTs from "../../libs/unstakeNFTsHelper";
 
 const Staking = () => {
   const { address } = useWallet();
   let wallet = address;
 
   const [nftLists, setNftLists] = useState<any[]>([]);
-
-  useEffect(() => {
-    console.log(nftLists);
-  }, [nftLists]);
-
-  useEffect(() => {
-    if (wallet?.length === 44) {
-      const controller = new AbortController();
-      const signal = controller.signal;
-
-      try {
-        //fetching all NFTs from the DB
-        fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getNFTsFromDatabase?wallet=${wallet}`, { signal })
-          .then((response) => response.json())
-          .then((data) => {
-            setNftLists([]);
-            if (data?.nftsFromDB?.length > 0) {
-              let nftsFromDB = data.nftsFromDB;
-              for (let key of Object.keys(nftsFromDB)) {
-                let element = nftsFromDB[key];
-                let name = element.name;
-                let staked = element.staked;
-                let token_id = element.token_id;
-                let image_name = token_id + ".webp";
-                let collection = element.collection;
-                let img = process.env.NEXT_PUBLIC_PREFIX + "/nft_images/" + element.collection + "/" + image_name;
-                setNftLists((prevState) => [...prevState, { img, name, collection, token_id, staked }]);
-              }
-            }
-          });
-      } catch (error) {
-        console.log(error);
-      }
-      return () => controller.abort();
-    } else {
-      //if wallet is not connected
-      setNftLists([]);
-    }
-  }, [wallet]);
-
+  const [unstakedLists, setUnstakedLists] = useState<any[]>([]);
   const [stakedLists, setStakedLists] = useState<any[]>([]);
   const [isOpenModal, setOpenModal] = useState(false);
-
-  const [stakingIdx, setStakingIdx] = useState(-1);
-  const [unStakingIdx, setUnStakingIdx] = useState(-1);
   const [isModalStake, setModalStake] = useState({
     isStake: false,
     isStakeAll: false,
@@ -68,45 +29,105 @@ const Staking = () => {
     stake: true,
     unStake: false,
   });
-
-  const handleStakeAll = () => {
-    setStakedLists([...stakedLists, ...nftLists]);
-    setNftLists([]);
-    setOpenModal(false);
-  };
-
-  const handleUnstakeAll = () => {
-    setStakedLists([]);
-    setNftLists([...nftLists, ...stakedLists]);
-    setOpenModal(false);
-  };
-
-  const handleStaking = (item: any) => {
-    console.log('stake ',item)
-    //send request to the backend to stake the NFT
-    
-    // setStakingIdx(idx);
-    //if staking successfull open modal
-    setOpenModal(true);
-    setModalStake({
-      ...isModalStake,
-      isStake: true,
-      isStakeAll: false,
-      isUnStake: false,
-      isUnStakeAll: false,
-    });
-  };
-
-  const handleUnStaking = () => {
-    console.log("unStakingIdx", unStakingIdx, stakedLists);
-    if (unStakingIdx || unStakingIdx == 0) {
-      setNftLists([...nftLists, stakedLists[unStakingIdx]]);
-      stakedLists.splice(unStakingIdx, 1);
-      setStakedLists([...stakedLists]);
+  useEffect(() => {
+    if (wallet?.length === 44) {
+      fetchAllNFTs(setNftLists, wallet);
+    } else {
+      //if wallet is not connected
+      setNftLists([]);
     }
-    setOpenModal(false);
-  };
+  }, [wallet]);
 
+  useEffect(() => {
+    let stakedListTemp = new Array();
+    let unstakedListTemp = new Array();
+    setStakedLists([]);
+    nftLists.forEach((item) => {
+      if (item.staked) {
+        stakedListTemp.push(item);
+      } else {
+        unstakedListTemp.push(item);
+      }
+    });
+
+    setStakedLists(stakedListTemp);
+    setUnstakedLists(unstakedListTemp);
+  }, [nftLists]);
+
+  async function handleStakeAll() {
+    const stakingResponse = await stakeNFTs({}, wallet);
+    if (stakingResponse.status === "success") {
+      setOpenModal(true);
+      setModalStake({
+        ...isModalStake,
+        isStake: false,
+        isStakeAll: true,
+        isUnStake: false,
+        isUnStakeAll: false,
+      });
+      fetchAllNFTs(setNftLists, wallet);
+    } else {
+      console.log('handleStakeAll')
+      console.log(stakingResponse.status);
+      console.log(stakingResponse.message);
+    }
+  }
+  async function handleUnstakeAll() {
+    const unstakingResponse = await unstakeNFTs({}, wallet);
+    if (unstakingResponse.status === "success") {
+      setOpenModal(true);
+      setModalStake({
+        ...isModalStake,
+        isStake: false,
+        isStakeAll: false,
+        isUnStake: false,
+        isUnStakeAll: true,
+      });
+      fetchAllNFTs(setNftLists, wallet);
+    } else {
+      console.log('handleUnstakeAll')
+      console.log(unstakingResponse.status);
+      console.log(unstakingResponse.message);
+    }
+  }
+  async function handleStaking(item: any) {
+    const stakingResponse = await stakeNFTs(item, wallet);
+    console.log(stakingResponse);
+    if (stakingResponse.status === "success") {
+      setOpenModal(true);
+      setModalStake({
+        ...isModalStake,
+        isStake: true,
+        isStakeAll: false,
+        isUnStake: false,
+        isUnStakeAll: false,
+      });
+      fetchAllNFTs(setNftLists, wallet);
+    } else {
+      console.log('handleStaking')
+      console.log(stakingResponse.status);
+      console.log(stakingResponse.message);
+    }
+  }
+
+  async function handleUnstake(item: any) {
+    const unstakingResponse = await unstakeNFTs(item, wallet);
+    if (unstakingResponse.status === "success") {
+      setOpenModal(true);
+      setModalStake({
+        ...isModalStake,
+        isStake: false,
+        isStakeAll: false,
+        isUnStake: true,
+        isUnStakeAll: false,
+      });
+      fetchAllNFTs(setNftLists, wallet);
+    } else {
+      console.log('handleUnstake')
+      console.log(unstakingResponse.status);
+      console.log(unstakingResponse.message);
+    }
+  }
   return (
     <Box
       sx={{
@@ -145,7 +166,7 @@ const Staking = () => {
           staking
         </Typography>
         <ProgressBar />
-        <StakingData />
+        <StakingData wallet={wallet} />
 
         {/* Desktop  */}
         <Box
@@ -161,6 +182,7 @@ const Staking = () => {
           <Box
             sx={{
               width: `49%`,
+              background: `#222`,
             }}
           >
             <Box
@@ -189,20 +211,11 @@ const Staking = () => {
               </Typography>
               <Box
                 onClick={() => {
-                  if (nftLists.length !== 0) {
-                    setOpenModal(true);
-                  }
-                  setModalStake({
-                    ...isModalStake,
-                    isStake: false,
-                    isStakeAll: true,
-                    isUnStake: false,
-                    isUnStakeAll: false,
-                  });
+                  handleStakeAll();
                 }}
                 component={`button`}
                 sx={{
-                  background: nftLists.length !== 0 ? `#FFC000` : `#919191`,
+                  background: unstakedLists.length !== 0 ? `#FFC000` : `#919191`,
                   borderRadius: `5px`,
                   padding: `12px 31px`,
                   color: `#151414`,
@@ -222,7 +235,7 @@ const Staking = () => {
                 borderRadius: `0 0 5px 5px`,
               }}
             >
-              {nftLists.length === 0 && (
+              {unstakedLists.length === 0 && (
                 <Box
                   sx={{
                     minHeight: `685px`,
@@ -248,20 +261,22 @@ const Staking = () => {
                 </Box>
               )}
 
-              {nftLists.length > 0 && (
+              {unstakedLists.length > 0 && (
                 <Box
                   sx={{
                     paddingRight: `8px`,
                     display: `flex`,
                     flexWrap: `wrap`,
                     justifyContent: `space-between`,
-                    height: `685px`,
+                    // height: `685px`, thomas removed testing
                     overflow: `auto`,
                     rowGap: `10px`,
                   }}
                   className="custom-scroll"
                 >
-                  {nftLists.map((item: any, idx: any) => {
+                  {unstakedLists.map((item: any, idx: any) => {
+                    if (item.staked === true) return null;
+
                     return (
                       <Box
                         key={idx}
@@ -363,16 +378,7 @@ const Staking = () => {
               </Typography>
               <Box
                 onClick={() => {
-                  if (stakedLists.length !== 0) {
-                    setOpenModal(true);
-                  }
-                  setModalStake({
-                    ...isModalStake,
-                    isStake: false,
-                    isStakeAll: false,
-                    isUnStake: false,
-                    isUnStakeAll: true,
-                  });
+                  handleUnstakeAll();
                 }}
                 component={`button`}
                 sx={{
@@ -429,13 +435,14 @@ const Staking = () => {
                     display: `flex`,
                     flexWrap: `wrap`,
                     justifyContent: `space-between`,
-                    height: `685px`,
+                    // height: `685px`, thomas removed testing
                     overflow: `auto`,
                     rowGap: `10px`,
                   }}
                   className="custom-scroll"
                 >
                   {stakedLists.map((item: any, idx: any) => {
+                    //staked lists on mobile
                     return (
                       <Box
                         key={idx}
@@ -477,16 +484,7 @@ const Staking = () => {
                           />
                           <Box
                             onClick={() => {
-                              // handleUnStaking(idx);
-                              setUnStakingIdx(idx);
-                              setOpenModal(true);
-                              setModalStake({
-                                ...isModalStake,
-                                isStake: false,
-                                isStakeAll: false,
-                                isUnStake: true,
-                                isUnStakeAll: false,
-                              });
+                              handleUnstake(item);
                             }}
                             sx={{
                               background: `#333333`,
@@ -573,9 +571,10 @@ const Staking = () => {
               background: `#222222;`,
               position: `relative`,
               borderRadius: `0 0 5px 5px`,
+              marginBottom: `80px`,
             }}
           >
-            {nftLists.length === 0 && (
+            {unstakedLists.length === 0 && (
               <Box
                 sx={{
                   minHeight: `49vh`,
@@ -601,7 +600,7 @@ const Staking = () => {
               </Box>
             )}
 
-            {nftLists.length > 0 && (
+            {unstakedLists.length > 0 && (
               <Box>
                 <Box
                   sx={{
@@ -615,7 +614,8 @@ const Staking = () => {
                   }}
                   className="custom-scroll"
                 >
-                  {nftLists.map((item: any, idx: any) => {
+                  {unstakedLists.map((item: any, idx: any) => {
+                    if (item.staked === true) return null;
                     return (
                       <Box
                         key={idx}
@@ -653,17 +653,8 @@ const Staking = () => {
                             }}
                           />
                           <Box
-                            // onClick={() => handleStaking(idx)}
                             onClick={() => {
-                              setOpenModal(true);
-                              setStakingIdx(idx);
-                              setModalStake({
-                                ...isModalStake,
-                                isStake: true,
-                                isStakeAll: false,
-                                isUnStake: false,
-                                isUnStakeAll: false,
-                              });
+                              handleStaking(item);
                             }}
                             sx={{
                               background: `#333333`,
@@ -705,6 +696,7 @@ const Staking = () => {
               background: `#222222;`,
               position: `relative`,
               borderRadius: `0 0 5px 5px`,
+              marginBottom: `80px`,
             }}
           >
             {stakedLists.length === 0 && (
@@ -748,6 +740,7 @@ const Staking = () => {
                   className="custom-scroll"
                 >
                   {stakedLists.map((item: any, idx: any) => {
+                    //staked lists on desktop
                     return (
                       <Box
                         key={idx}
@@ -787,15 +780,7 @@ const Staking = () => {
                           <Box
                             // onClick={() => handleStaking(idx)}
                             onClick={() => {
-                              setOpenModal(true);
-                              setUnStakingIdx(idx);
-                              setModalStake({
-                                ...isModalStake,
-                                isStake: false,
-                                isStakeAll: false,
-                                isUnStake: true,
-                                isUnStakeAll: false,
-                              });
+                              handleUnstake(item);
                             }}
                             sx={{
                               background: `#333333`,
@@ -827,7 +812,7 @@ const Staking = () => {
           </Box>
         )}
       </Box>
-      {isTab.stake && nftLists.length > 0 && (
+      {isTab.stake && unstakedLists.length > 0 && (
         <Box
           sx={{
             display: {
@@ -838,7 +823,7 @@ const Staking = () => {
             bottom: `0px`,
             width: `100%`,
             left: `50%`,
-            transform: `translate(-50%,10px)`,
+            transform: `translate(-50%,0px)`,
             justifyContent: `center`,
             padding: `24px 0px`,
             background: `#151414`,
@@ -846,16 +831,7 @@ const Staking = () => {
         >
           <Box
             onClick={() => {
-              if (nftLists.length !== 0) {
-                setOpenModal(true);
-              }
-              setModalStake({
-                ...isModalStake,
-                isStake: false,
-                isStakeAll: true,
-                isUnStake: false,
-                isUnStakeAll: false,
-              });
+              handleStakeAll();
             }}
             component={`button`}
             sx={{
@@ -881,10 +857,10 @@ const Staking = () => {
               ss: `flex`,
             },
             position: `fixed`,
-            bottom: `20px`,
+            bottom: `0px`,
             width: `100%`,
             left: `50%`,
-            transform: `translate(-50%,10px)`,
+            transform: `translate(-50%,0px)`,
             justifyContent: `center`,
             padding: `24px 0px`,
             background: `#151414`,
@@ -892,16 +868,7 @@ const Staking = () => {
         >
           <Box
             onClick={() => {
-              if (stakedLists.length !== 0) {
-                setOpenModal(true);
-              }
-              setModalStake({
-                ...isModalStake,
-                isStake: false,
-                isStakeAll: false,
-                isUnStake: false,
-                isUnStakeAll: true,
-              });
+              handleUnstakeAll();
             }}
             component={`button`}
             sx={{
@@ -924,7 +891,7 @@ const Staking = () => {
         setOpenModal={isOpenModal}
         closeModal={() => setOpenModal(false)}
         handleStaking={handleStaking}
-        handleUnStaking={handleUnStaking}
+        handleUnstake={handleUnstake}
         handleStakeAll={handleStakeAll}
         handleUnstakeAll={handleUnstakeAll}
         isModalStake={isModalStake}

@@ -1,6 +1,16 @@
 import { Box, Typography } from "@mui/material"
+import { useEffect, useState } from "react"
+import fetchStakingData from "../../libs/fetchStakingData";
 
-const StakingData = () => {
+const StakingData = (wallet:any) => {
+  const [stakedData, setStakedData] = useState<any>({});
+  let percentageStaked = 0;
+  useEffect(() => {
+    if(wallet){
+      fetchStakingData(setStakedData,wallet.wallet)
+    }
+  }, [wallet]);
+
   return (
     <Box>
 
@@ -44,7 +54,7 @@ const StakingData = () => {
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >0 NFTs</Typography>
+          }} >{stakedData?.totalNFTsStakedByWallet} NFTs</Typography>
         </Box>
         <Box sx={{
           width: {
@@ -75,7 +85,7 @@ const StakingData = () => {
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >0 $rbl</Typography>
+          }} >{stakedData?.dailyEarningsForWallet?._sum.points_per_period} rbl</Typography>
         </Box>
         <Box sx={{
           width: {
@@ -91,14 +101,14 @@ const StakingData = () => {
             color: `#FFC000`,
             fontWeight: 600,
             textTransform: `uppercase`
-          }} >MY CURRENT $RBL HOLDINGS</Typography>
+          }} >MY CURRENT RBL balance</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
             fontSize: `22px`,
             color: `white`,
             fontWeight: 900,
             textTransform: `uppercase`
-          }} >0 $rbl</Typography>
+          }} >{stakedData?.totalEarningsForWallet?._sum.points_balance} rbl</Typography>
         </Box>
       </Box>
 
@@ -117,7 +127,7 @@ const StakingData = () => {
         }
       }} >
         <Box sx={{
-          width: `46.8%`,
+          width: `calc(50% - 10px)`,
           background: `#333333`,
           bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
@@ -139,11 +149,11 @@ const StakingData = () => {
             textTransform: `uppercase`,
             color: `#FFFFFF`
           }}  >
-            45%
+            {percentageStaked}%
           </Typography>
         </Box>
         <Box sx={{
-          width: `46.8%`,
+          width: `calc(50% - 10px)`,
           background: `#333333`,
           bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
@@ -157,7 +167,7 @@ const StakingData = () => {
             fontSize: `13px`,
             color: `#FFC000`,
             textTransform: `uppercase`
-          }} >my staked rebels</Typography>
+          }} >my staked nfts</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
@@ -165,11 +175,11 @@ const StakingData = () => {
             textTransform: `uppercase`,
             color: `#FFFFFF`
           }}  >
-            4 rebels
+            {stakedData?.totalNFTsStakedByWallet} nft{stakedData?.totalNFTsStakedByWallet > 1 ? 's' : ''}
           </Typography>
         </Box>
         <Box sx={{
-          width: `46.8%`,
+          width: `calc(50% - 10px)`,
           background: `#333333`,
           bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
@@ -183,7 +193,7 @@ const StakingData = () => {
             fontSize: `13px`,
             color: `#FFC000`,
             textTransform: `uppercase`
-          }} >frontnightly earning</Typography>
+          }} >daily earnings</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
@@ -191,11 +201,11 @@ const StakingData = () => {
             textTransform: `uppercase`,
             color: `#FFFFFF`
           }}  >
-            1 rbl
+            {stakedData?.dailyEarningsForWallet?._sum.points_per_period} rbl
           </Typography>
         </Box>
         <Box sx={{
-          width: `46.8%`,
+          width: `calc(50% - 10px)`,
           background: `#333333`,
           bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
@@ -209,7 +219,7 @@ const StakingData = () => {
             fontSize: `13px`,
             color: `#FFC000`,
             textTransform: `uppercase`
-          }} >my current rbl holdings</Typography>
+          }} >my current rbl balance</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
@@ -217,7 +227,7 @@ const StakingData = () => {
             textTransform: `uppercase`,
             color: `#FFFFFF`
           }}  >
-            4 rbl
+            {stakedData?.totalEarningsForWallet?._sum.points_balance} rbl
           </Typography>
         </Box>
       </Box>

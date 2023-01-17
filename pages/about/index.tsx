@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Typography } from "@mui/material";
-import Image from "next/future/image";
+import Image from "next/image";
 import { cardText, SlickComponent, SlickMobileComponent } from "../../components";
 import styles from "./about.module.css";
 
@@ -76,7 +76,7 @@ const About = () => {
                     </div>
 
                     <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" />
+                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20}/>
                     </Link>
                   </div>
                 );
@@ -105,7 +105,7 @@ const About = () => {
                     </div>
 
                     <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" />
+                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20}/>
                     </Link>
                   </div>
                 );

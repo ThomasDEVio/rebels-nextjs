@@ -1,6 +1,12 @@
 import { Box, Typography } from '@mui/material'
+import { useEffect, useState } from 'react'
+import fetchPercentageStaked from "../../libs/fetchPercentageStaked";
 
 const ProgressBar = () => {
+  const [percentageStaked, setPercentageStaked] = useState<number>(0);
+  useEffect(() => {
+      fetchPercentageStaked(setPercentageStaked)
+  }, []);
   return (
     <Box sx={{
       marginTop: {
@@ -57,7 +63,7 @@ const ProgressBar = () => {
               left: `50%`,
               transform: `translate(-50%,0)`,
               fontSize: `15px`,
-            }} >0%</Typography>
+            }} >{percentageStaked}%</Typography>
           </Box>
         </Box>
       </Box>

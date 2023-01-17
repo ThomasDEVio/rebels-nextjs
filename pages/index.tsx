@@ -1,7 +1,7 @@
 import React from 'react'
 
 import styles from './styles.module.scss'
-import Image from "next/future/image"
+import Image from "next/image"
 import welcome from "../public/assets/images/welcome.png";
 import welcome2 from "../public/assets/images/welcome2.png";
 import main_img from "../public/assets/images/main-img.png";

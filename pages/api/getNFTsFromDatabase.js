@@ -25,7 +25,7 @@ export default async function handle(req, res) {
 
   async function getNFTsForWallet(wallet) {
     const nftsFromDB = await prisma.nfts.findMany({
-      where: { owner: wallet },
+      where: { wallet: wallet },
     });
     return { nftsFromDB };
   }
