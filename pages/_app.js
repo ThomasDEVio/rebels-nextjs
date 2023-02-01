@@ -13,6 +13,10 @@ import Script from "next/script";
 import Header from "../components/header";
 import "../styles/globals.css";
 import { WalletManagerProvider, ChainInfoID, WalletType } from "@noahsaso/cosmodal";
+import { ContractsProvider } from "contexts/contracts";
+import { queryClient } from 'config/react-query'
+import { QueryClientProvider } from 'react-query'
+import { WalletProvider } from 'contexts/wallet'
 
 const createStoreWithMiddleware = applyMiddleware(thunk)(createStore);
 const store = createStoreWithMiddleware(rootReducer);
@@ -69,30 +73,35 @@ function MyApp({ Component, pageProps }) {
         <link rel="icon" type="image/png" sizes="16x16" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-16x16.png?v=1"} />
         <link rel="manifest" href={process.env.NEXT_PUBLIC_PREFIX + "/site.webmanifest?v=1"} />
         <link rel="mask-icon" href={process.env.NEXT_PUBLIC_PREFIX + "/safari-pinned-tab.svg?v=1"} color="#5bbad5" />
-        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"}/>
+        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"} />
         <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" ></meta>
+        <meta name="theme-color" content="#ffffff"></meta>
       </Head>
 
       <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
+      <QueryClientProvider client={queryClient}>
+        <WalletManagerProvider
+          defaultChainId={ChainInfoID.Stargaze1}
+          enabledWalletTypes={[WalletType.Keplr, WalletType.WalletConnectKeplr]}
+          localStorageKey="keplr_wallet"
+          preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
+          classNames={classes}
+          walletConnectClientMeta={walletConnectMetadata}
+        >      <WalletProvider>
 
-      <WalletManagerProvider
-        defaultChainId={ChainInfoID.Stargaze1}
-        enabledWalletTypes={[WalletType.Keplr, WalletType.WalletConnectKeplr]}
-        localStorageKey="keplr_wallet"
-        preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
-        classNames={classes}
-        walletConnectClientMeta={walletConnectMetadata}
-      >
-        {/* <WalletContextProvider> */}
-        <ThemeProvider theme={theme}>
-          <Provider store={store}>
-            <Header />
-            <Component {...pageProps} />
-          </Provider>
-        </ThemeProvider>
-        {/* </WalletContextProvider> */}
-      </WalletManagerProvider>
+          <ContractsProvider>
+            {/* <WalletContextProvider> */}
+            <ThemeProvider theme={theme}>
+              <Provider store={store}>
+                <Header />
+                <Component {...pageProps} />
+              </Provider>
+            </ThemeProvider>
+            {/* </WalletContextProvider> */}
+          </ContractsProvider>
+          </WalletProvider>
+        </WalletManagerProvider>
+      </QueryClientProvider>
     </ClientOnly>
   );
 }

@@ -6,9 +6,9 @@ const TestSigner = () => {
   async function sign() {
     if (window.keplr) {
       try {
-        const chainId = "evmos_9001-2";
+        const chainId = "stargaze-1";
         const message = "somethingf";
-        const address = "evmos1047ra8sa36mjaefuhy28kpd5phtncwamlrv4jn";
+        const address = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84";
         const signature = await window.keplr.signArbitrary(chainId, address, message);
         console.log(signature);
 
