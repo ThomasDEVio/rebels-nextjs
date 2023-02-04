@@ -10,7 +10,6 @@ const TestSigner = () => {
         const message = "somethingf";
         const address = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84";
         const signature = await window.keplr.signArbitrary(chainId, address, message);
-        console.log(signature);
 
        //send signature via post to api
         const response = await fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/verifySignature`, {
@@ -20,8 +19,9 @@ const TestSigner = () => {
                 "Content-Type": "application/json",
             },
         });
-        const data = await response.json;
-        console.log(data);
+        
+        console.log(response);
+        console.log(await response.json())
       } catch (error) {
         console.log(error);
       }

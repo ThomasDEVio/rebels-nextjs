@@ -1,36 +1,32 @@
 //@ts-nocheck
 
 import { dispatchQuery } from "../../contracts/sg721/messages/query";
-import { SG721 as initContract } from '../../contracts/sg721/contract'
-import { SigningCosmWasmClient } from '@cosmjs/cosmwasm-stargate'
+import { SG721 as initContract } from "../../contracts/sg721/contract";
+import { SigningCosmWasmClient } from "@cosmjs/cosmwasm-stargate";
+
 
 export default async function handle(req, res) {
   const createQueryClient = () => {
-    return SigningCosmWasmClient.connect("https://rpc.stargaze-apis.com/")
-  }
-  
+    return SigningCosmWasmClient.connect("https://rpc.stargaze-apis.com/");
+  };
 
-  let txSigner = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84"//test
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  // const contract = initContract(SigningCosmWasmClient, txSigner)
   let Client = await createQueryClient();
-      const contract = initContract(Client, txSigner)
+  const contract = initContract(Client, "stars");
 
-  async function getOwner() {
-    const contractT = contract?.use("stars1rzhh7zus2p04qlkg9zhjng2m8d04preh3le8um9tnl9ucg8qr8rq9swald");
+  async function getOwnerOfTokenID(tokenId) {
+    const contractMessages = contract?.use("stars1rzhh7zus2p04qlkg9zhjng2m8d04preh3le8um9tnl9ucg8qr8rq9swald");//rebels or onna
     const result = await dispatchQuery({
-      messages: contractT,
+      messages: contractMessages,
       type: "owner_of",
-      tokenId: "1019",
-      address: "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84",
-      //'stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84',
+      tokenId: tokenId.toString(),
     });
-    console.log(result);
-    return result;
+    return {result, tokenId};
   }
-  
-  if(req.method === 'GET'){
-    getOwner().then((result) => {
+
+
+  if (req.method === "GET") {
+    let tokenID = req.query.tokenID || 1;
+    getOwnerOfTokenID(tokenID).then((result) => {
       res.status(200).json(result);
     });
   }

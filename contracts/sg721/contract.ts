@@ -4,7 +4,6 @@ import type { Coin, logs } from '@cosmjs/stargate'
 import { coin } from '@cosmjs/stargate'
 import { MsgExecuteContract } from 'cosmjs-types/cosmwasm/wasm/v1/tx'
 
-import type { RoyaltyInfo } from '../vendingMinter/contract'
 
 export interface InstantiateResponse {
   readonly contractAddress: string
@@ -23,7 +22,6 @@ export interface CollectionInfo {
   image?: string
   external_link?: string
   explicit_content?: boolean
-  royalty_info?: RoyaltyInfo | undefined
 }
 
 export interface SG721Instance {
