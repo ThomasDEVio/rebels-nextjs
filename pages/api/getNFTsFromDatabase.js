@@ -3,8 +3,14 @@ import prisma from "../../components/prisma";
 export default async function handle(req, res) {
   if (req.method === "GET") {
     try {
-        //stars14y0q8r9mdx7aw3khh8l7mzerww2nfu784mk6pu       --big wallet
       let wallet = req.query.wallet.toLowerCase();
+
+      // await fetch(`${process.env.ABSOLUTE_URL}/api/refreshTokensOfWallet?wallet=${wallet}`, {
+      //   method: "GET",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      // });
       if (wallet.length == 44) {
         let data = await getNFTsForWallet(wallet);
         if (data.nftsFromDB.length == 0) {

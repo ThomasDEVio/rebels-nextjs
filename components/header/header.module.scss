@@ -55,7 +55,8 @@
         max-width: 375px;
         width: 100%;
         display: flex;
-        justify-content: space-between;
+        // justify-content: space-between;
+        justify-content: space-around;
         align-items: center;
       }
     }
@@ -141,7 +142,7 @@
 
     .menu_foot_items {
       width: 80%;
-      margin-bottom: 22px;
+      margin-top: 50px;
       display: flex;
       justify-content: center;
 
@@ -197,6 +198,7 @@
       .logo_text {
         width: 70px;
         margin-left: 16px;
+        height: auto;
       }
     }
 
@@ -207,4 +209,23 @@
     }
   }
 
+}
+.desktopSocialsContainer{
+  display: flex;
+  padding: 0 25px;
+}
+.desktopSocialsContainer a{
+  padding: 0 10px;
+}
+.desktopSocialsContainer a:hover{
+  transform: scale(1.1);
+  transition: 0.2s all;
+}
+.desktopSocialsContainer img{
+  filter: invert(99%) sepia(0%) saturate(22%) hue-rotate(88deg) brightness(105%) contrast(100%);
+}
+.menu_foot_items a{
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

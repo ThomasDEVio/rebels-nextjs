@@ -8,6 +8,7 @@ export default async function handle(req, res) {
   } else if (req.method === "POST") {
     try {
       let wallet = req.body.wallet.toLowerCase();
+
       let items = req.body.items;
       // let signedMessage = getCookie(wallet, { req, res });
       // const verified = ethers.utils
@@ -78,7 +79,7 @@ export default async function handle(req, res) {
           console.log("Staked all NFTs for wallet " + wallet);
           
           let postStakedNFTS = await prisma.nfts.findMany({
-            where: { wallet, staked: true},
+            where: { wallet},
           });
           return { status: "success", message: `staked_all`, data: postStakedNFTS };
         } else {

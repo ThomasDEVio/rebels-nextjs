@@ -51,45 +51,19 @@ const CustomModal = (props: any) => {
               fontFamily: "Montserrat",
               fontSize: `20px`,
               color: `white`,
-              textTransform: `uppercase`,
               textAlign: `center`,
               fontWeight: 800,
             }}
           >
             {isModalStake.isStake &&
-              `your nft has been staked
-            Successfully`}
+              `Your NFT has been staked successfully`}
             {isModalStake.isStakeAll &&
-              `your nfts have been staked
-            Successfully`}
-            {isModalStake.isUnStake &&
-              `your nft has been unstaked
-            Successfully`}
+              `Your NFTs have been staked successfully`}
+              {isModalStake.isUnStake &&
+              `Your NFT has been unstaked successfully`}
             {isModalStake.isUnStakeAll &&
-              `your nfts have been unstaked
-            Successfully`}
+              `Your NFTs have been unstaked successfully`}
           </Typography>
-          <Box sx={{ display: `flex`, justifyContent: `center` }}>
-            {/* <Box
-              onClick={handleClick}
-              component={`button`}
-              sx={{
-                background: ` #333333;`,
-                borderRadius: `5px`,
-                border: `1px solid #FFC000`,
-                fontFamily: "Montserrat",
-                fontSize: `13px`,
-                textTransform: `uppercase`,
-                fontWeight: 700,
-                color: `#FFC000`,
-                mt: 2,
-                padding: `8px 18px`,
-                cursor: `pointer`,
-              }}
-            >
-              continue to wallet
-            </Box> */}
-          </Box>
         </Box>
       </Fade>
     </Modal>

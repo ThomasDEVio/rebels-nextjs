@@ -1,9 +1,9 @@
-export default function unstakeNFTs(items, wallet) {
+export default function unstakeNFTs(nft, wallet) {
   try {
     //fetch via post
     return fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/unstakeNFTs`, {
       method: "POST",
-      body: JSON.stringify({ items, wallet }),
+      body: JSON.stringify({ nft, wallet }),
       headers: {
         "Content-Type": "application/json",
       },

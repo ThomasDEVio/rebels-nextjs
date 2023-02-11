@@ -77,7 +77,7 @@ export const dispatchQuery = (props: DispatchQueryProps) => {
       return messages?.allNftInfo(tokenId, null)
     }
     case 'tokens': {
-      return messages?.tokens(address)
+      return messages?.tokens(address, undefined, 99)
     }
     case 'all_tokens': {
       return messages?.allTokens()

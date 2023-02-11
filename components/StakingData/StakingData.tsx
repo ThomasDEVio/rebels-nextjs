@@ -46,7 +46,6 @@ const StakingData = (wallet:any) => {
             fontSize: `18px`,
             color: `#FFC000`,
             fontWeight: 600,
-            textTransform: `uppercase`
           }} >My staked NFTs</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
@@ -77,7 +76,6 @@ const StakingData = (wallet:any) => {
             fontSize: `18px`,
             color: `#FFC000`,
             fontWeight: 600,
-            textTransform: `uppercase`
           }} >Daily Earnings</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
@@ -100,8 +98,7 @@ const StakingData = (wallet:any) => {
             fontSize: `18px`,
             color: `#FFC000`,
             fontWeight: 600,
-            textTransform: `uppercase`
-          }} >MY CURRENT RBL balance</Typography>
+          }} >RBL Balance</Typography>
           <Typography sx={{
             fontFamily: `Montserrat`,
             fontSize: `22px`,
@@ -140,13 +137,11 @@ const StakingData = (wallet:any) => {
             fontWeight: 500,
             fontSize: `13px`,
             color: `#FFC000`,
-            textTransform: `uppercase`
-          }} >TOTAL NFTs STAKED</Typography>
+          }} >Total NFTs staked</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
             fontSize: `16px`,
-            textTransform: `uppercase`,
             color: `#FFFFFF`
           }}  >
             {percentageStaked}%
@@ -166,8 +161,7 @@ const StakingData = (wallet:any) => {
             fontWeight: 500,
             fontSize: `13px`,
             color: `#FFC000`,
-            textTransform: `uppercase`
-          }} >my staked nfts</Typography>
+          }} >My Staked NFTs</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
@@ -192,8 +186,7 @@ const StakingData = (wallet:any) => {
             fontWeight: 500,
             fontSize: `13px`,
             color: `#FFC000`,
-            textTransform: `uppercase`
-          }} >daily earnings</Typography>
+          }} >Daily Earnings</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,
@@ -218,8 +211,7 @@ const StakingData = (wallet:any) => {
             fontWeight: 500,
             fontSize: `13px`,
             color: `#FFC000`,
-            textTransform: `uppercase`
-          }} >my current rbl balance</Typography>
+          }} >RBL Balance</Typography>
           <Typography sx={{
             fontFamily: 'Montserrat',
             fontWeight: 800,

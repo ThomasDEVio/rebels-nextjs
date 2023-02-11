@@ -11,7 +11,6 @@ export default function fetchStakingData(setStakedData, wallet) {
     fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getStakedData?wallet=${wallet}`, { signal })
       .then((response) => response.json())
       .then((data) => {
-        setStakedData([]);
         if (data) {
           setStakedData(data);
         }

@@ -13,7 +13,7 @@ const About = () => {
     <div className={styles.about_container}>
       <div className={styles.about_wrapper}>
         <div className={styles.rect_angle1}>
-          <Typography variant="h3">ABOUT</Typography>
+          <Typography variant="h3">About</Typography>
           <div className={styles.text_block}>
             <div className={styles.text_wrapper} style={{ marginTop: "10px" }}>
               <div className={styles.text_bar1}>
@@ -53,7 +53,7 @@ const About = () => {
         </div>
         <div className={styles.slider_block}>
           <Typography variant="h3" sx={{ fontWeight: "700", color: "#FFC000" }}>
-            THE REBELS TEAM
+            The Rebels Team
           </Typography>
           <div className={styles.slider_body}>
             <SlickComponent>

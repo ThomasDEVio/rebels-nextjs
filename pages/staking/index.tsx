@@ -42,6 +42,7 @@ const Staking = () => {
     let stakedListTemp = new Array();
     let unstakedListTemp = new Array();
     setStakedLists([]);
+    setUnstakedLists([]);
     nftLists.forEach((item) => {
       if (item.staked) {
         stakedListTemp.push(item);
@@ -56,6 +57,7 @@ const Staking = () => {
 
   async function handleStakeAll() {
     const stakingResponse = await stakeNFTs({}, wallet);
+    console.log(stakingResponse)
     if (stakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
@@ -65,15 +67,16 @@ const Staking = () => {
         isUnStake: false,
         isUnStakeAll: false,
       });
-      fetchAllNFTs(setNftLists, wallet);
+      fetchAllNFTs(setNftLists, wallet,stakingResponse.data);
     } else {
-      console.log('handleStakeAll')
+      console.log("handleStakeAll");
       console.log(stakingResponse.status);
       console.log(stakingResponse.message);
     }
   }
   async function handleUnstakeAll() {
     const unstakingResponse = await unstakeNFTs({}, wallet);
+    console.log(unstakingResponse)
     if (unstakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
@@ -83,16 +86,15 @@ const Staking = () => {
         isUnStake: false,
         isUnStakeAll: true,
       });
-      fetchAllNFTs(setNftLists, wallet);
+      fetchAllNFTs(setNftLists, wallet, unstakingResponse.data);
     } else {
-      console.log('handleUnstakeAll')
+      console.log("handleUnstakeAll");
       console.log(unstakingResponse.status);
       console.log(unstakingResponse.message);
     }
   }
   async function handleStaking(item: any) {
     const stakingResponse = await stakeNFTs(item, wallet);
-    console.log(stakingResponse);
     if (stakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
@@ -104,7 +106,7 @@ const Staking = () => {
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
-      console.log('handleStaking')
+      console.log("handleStaking");
       console.log(stakingResponse.status);
       console.log(stakingResponse.message);
     }
@@ -123,7 +125,7 @@ const Staking = () => {
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
-      console.log('handleUnstake')
+      console.log("handleUnstake");
       console.log(unstakingResponse.status);
       console.log(unstakingResponse.message);
     }
@@ -160,10 +162,9 @@ const Staking = () => {
             fontWeight: 800,
             fontSize: `20px`,
             color: `#FFFFFF`,
-            textTransform: `uppercase`,
           }}
         >
-          staking
+          Staking
         </Typography>
         <ProgressBar />
         <StakingData wallet={wallet} />
@@ -207,12 +208,13 @@ const Staking = () => {
                   fontSize: `18px`,
                 }}
               >
-                MY WALLET
+                My Wallet
               </Typography>
               <Box
                 onClick={() => {
                   handleStakeAll();
                 }}
+                disabled={unstakedLists.length === 0}
                 component={`button`}
                 sx={{
                   background: unstakedLists.length !== 0 ? `#FFC000` : `#919191`,
@@ -221,9 +223,11 @@ const Staking = () => {
                   color: `#151414`,
                   cursor: `pointer`,
                   border: `none`,
+                  userSelect: `none`,
+
                 }}
               >
-                STAKE ALL
+                Stake All
               </Box>
             </Box>
 
@@ -253,10 +257,9 @@ const Staking = () => {
                       left: `50%`,
                       top: `50%`,
                       transform: `translate(-50%,-50%)`,
-                      textTransform: `uppercase`,
                     }}
                   >
-                    there are no nfts to stake{" "}
+                    No NFTs to stake
                   </Typography>
                 </Box>
               )}
@@ -325,7 +328,6 @@ const Staking = () => {
                               fontSize: `13px`,
                               color: `#FFC000`,
                               fontWeight: 700,
-                              textTransform: `uppercase`,
                               cursor: `pointer`,
                               padding: `12px 0px`,
                               border: `1px solid #FFC000`,
@@ -374,7 +376,7 @@ const Staking = () => {
                   fontSize: `18px`,
                 }}
               >
-                STAKED NFTs
+                Staked NFTs
               </Typography>
               <Box
                 onClick={() => {
@@ -388,9 +390,11 @@ const Staking = () => {
                   color: `#151414`,
                   cursor: `pointer`,
                   border: `none`,
+                  userSelect: `none`,
                 }}
+                disabled={stakedLists.length === 0}
               >
-                UNSTAKE ALL
+                Unstake All
               </Box>
             </Box>
 
@@ -420,10 +424,9 @@ const Staking = () => {
                       left: `50%`,
                       top: `50%`,
                       transform: `translate(-50%,-50%)`,
-                      textTransform: `uppercase`,
                     }}
                   >
-                    you didnt stake any nfts yet
+                    No staked NFTs found!
                   </Typography>
                 </Box>
               )}
@@ -442,7 +445,7 @@ const Staking = () => {
                   className="custom-scroll"
                 >
                   {stakedLists.map((item: any, idx: any) => {
-                    //staked lists on mobile
+                    //staked lists on desktop
                     return (
                       <Box
                         key={idx}
@@ -483,6 +486,31 @@ const Staking = () => {
                             }}
                           />
                           <Box
+                            sx={{
+                              background: `#333333`,
+                              fontSize: `12px`,
+                              color: `#FFFFFF`,
+                              textTransform: `uppearcase`,
+                              padding: `12px 12px 0`,
+                            }}
+                          >
+                            Days staked:
+                            <b>
+                              {item.days_staked} {item.days_staked == 1 ? "day" : "days"}
+                            </b>
+                          </Box>
+                          <Box
+                            sx={{
+                              background: `#333333`,
+                              fontSize: `12px`,
+                              color: `#FFFFFF`,
+                              textTransform: `uppearcase`,
+                              padding: `12px 12px 20px`,
+                            }}
+                          >
+                            Accumulated points: <b>{item.points_balance} RBL</b>
+                          </Box>
+                          <Box
                             onClick={() => {
                               handleUnstake(item);
                             }}
@@ -493,7 +521,6 @@ const Staking = () => {
                               fontSize: `13px`,
                               color: `#FFC000`,
                               fontWeight: 700,
-                              textTransform: `uppercase`,
                               cursor: `pointer`,
                               padding: `12px 0px`,
                               border: `1px solid #FFC000`,
@@ -542,7 +569,7 @@ const Staking = () => {
               borderRadius: isTab.stake ? 0 : `5px 0px 0px 5px`,
             }}
           >
-            MY WALLET
+            My Wallet
           </Box>
           <Box
             onClick={() => setTab({ ...isTab, stake: false, unStake: true })}
@@ -556,7 +583,7 @@ const Staking = () => {
               borderRadius: isTab.unStake ? 0 : `0px 5px 5px 0px`,
             }}
           >
-            STAKED NFTS
+            Staked NFTs
           </Box>
         </Box>
 
@@ -592,10 +619,9 @@ const Staking = () => {
                     left: `50%`,
                     top: `50%`,
                     transform: `translate(-50%,-50%)`,
-                    textTransform: `uppercase`,
                   }}
                 >
-                  there are no nfts to stake{" "}
+                  No NFTs to stake
                 </Typography>
               </Box>
             )}
@@ -663,7 +689,6 @@ const Staking = () => {
                               fontSize: `13px`,
                               color: `#FFC000`,
                               fontWeight: 700,
-                              textTransform: `uppercase`,
                               cursor: `pointer`,
                               padding: `12px 0px`,
                               border: `1px solid #FFC000`,
@@ -717,10 +742,9 @@ const Staking = () => {
                     left: `50%`,
                     top: `50%`,
                     transform: `translate(-50%,-50%)`,
-                    textTransform: `uppercase`,
                   }}
                 >
-                  you didnt stake any nfts yet
+                  No staked NFTs found!
                 </Typography>
               </Box>
             )}
@@ -778,7 +802,31 @@ const Staking = () => {
                             }}
                           />
                           <Box
-                            // onClick={() => handleStaking(idx)}
+                            sx={{
+                              background: `#333333`,
+                              fontSize: `12px`,
+                              color: `#FFFFFF`,
+                              textTransform: `uppearcase`,
+                              padding: `12px 12px 0`,
+                            }}
+                          >
+                            Days staked:
+                            <b>
+                              {item.days_staked} {item.days_staked == 1 ? "day" : "days"}
+                            </b>
+                          </Box>
+                          <Box
+                            sx={{
+                              background: `#333333`,
+                              fontSize: `12px`,
+                              color: `#FFFFFF`,
+                              textTransform: `uppearcase`,
+                              padding: `12px 12px 20px`,
+                            }}
+                          >
+                            Accumulated points: <b>{item.points_balance} RBL</b>
+                          </Box>
+                          <Box
                             onClick={() => {
                               handleUnstake(item);
                             }}
@@ -789,7 +837,6 @@ const Staking = () => {
                               fontSize: `13px`,
                               color: `#FFC000`,
                               fontWeight: 700,
-                              textTransform: `uppercase`,
                               cursor: `pointer`,
                               padding: `12px 0px`,
                               border: `1px solid #FFC000`,
@@ -833,6 +880,7 @@ const Staking = () => {
             onClick={() => {
               handleStakeAll();
             }}
+            disabled={unstakedLists.length === 0}
             component={`button`}
             sx={{
               width: `90%`,
@@ -842,9 +890,11 @@ const Staking = () => {
               cursor: `pointer`,
               border: `1px solid #FFC000`,
               color: `#FFC000`,
+              userSelect: `none`,
+
             }}
           >
-            STAKE ALL
+            Stake All
           </Box>
         </Box>
       )}
@@ -879,9 +929,11 @@ const Staking = () => {
               cursor: `pointer`,
               border: `1px solid #FFC000`,
               color: `#FFC000`,
+              userSelect: `none`,
             }}
+            disabled={stakedLists.length === 0}
           >
-            UNSTAKE ALL
+            Unstake All
           </Box>
         </Box>
       )}

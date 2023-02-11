@@ -6,8 +6,7 @@ export default function WalletConnect() {
 
   const { connect, disconnect } = useWalletManager();
   const { status, error, address } = useWallet();
-
-  // stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84
+  if(error) console.log(error)
   return status === WalletConnectionStatus.Connected ? (
     <Button className={styles.wallet_btn} onClick={disconnect}>
       <Typography variant="h6">
@@ -17,9 +16,9 @@ export default function WalletConnect() {
   ) : (
     <>
       <Button className={styles.wallet_btn} onClick={connect}>
-        <Typography variant="h6">Connect Wallet</Typography>
+        <Typography variant="h6" style={{textTransform:"capitalize"}}>Connect Wallet</Typography>
       </Button>
-      {error && <p>{error instanceof Error ? error.message : `${error}`}</p>}
+      {/* {error && <p>{error instanceof Error ? error.message : `${error}`}</p>} */}
     </>
   );
 }

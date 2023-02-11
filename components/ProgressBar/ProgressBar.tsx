@@ -28,8 +28,7 @@ const ProgressBar = () => {
           },
           color: `#FFC000`,
           fontSize: `20px`,
-          textTransform: `uppercase`,
-        }} >Total NFTs staked</Typography>
+        }} >Total NFTs Staked</Typography>
         <Box sx={{
           width: {
             sm: `80%`,
