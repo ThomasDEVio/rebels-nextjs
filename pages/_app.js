@@ -34,7 +34,7 @@ let walletConnectMetadata = {
   name: "Rebels",
   description: "Rebels official website",
   url: "https://rebelsnft.net",
-  icons: ["https://cosmodal.example.app/walletconnect.png"],
+  icons: "https://rebelsnft.net/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.915173f7.png&w=256&q=75"
 };
 
 export function ClientOnly({ children, ...delegated }) {
@@ -79,10 +79,10 @@ function MyApp({ Component, pageProps }) {
       <WalletManagerProvider
         defaultChainId={ChainInfoID.Stargaze1}
         enabledWalletTypes={[WalletType.Keplr, WalletType.WalletConnectKeplr]}
-        localStorageKey="keplr_wallet"
         preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
         classNames={classes}
         walletConnectClientMeta={walletConnectMetadata}
+        showEnablingModalOnAutoconnect={false}
       >
         {/* <WalletContextProvider> */}
         <ThemeProvider theme={theme}>
