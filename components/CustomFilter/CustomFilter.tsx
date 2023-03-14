@@ -31,7 +31,7 @@ const StyledMenu = styled((props: MenuProps) => (
     borderRadius: 6,
     marginTop: theme.spacing(1),
     minWidth: 180,
-    bosshadow:
+    boxShadow:
       '0px 0px 2px 1px rgba(0, 0, 0, 0.11)',
     '& .MuiMenu-list': {
       padding: '4px 0',
@@ -159,7 +159,8 @@ const CustomFilter = (props: any) => {
                   fontFamily: 'Montserrat',
                   fontWeight: 400,
                   fontSize: `14px`,
-                  color: `white`
+                  color: `white`,
+                  textTransform: `capitalize`
                 }} >{item.name}</Typography>
               </MenuItem>
             )

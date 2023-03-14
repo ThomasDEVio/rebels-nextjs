@@ -1,15 +1,20 @@
 import { Box, Typography } from "@mui/material"
 import { useEffect, useState } from "react"
 import fetchStakingData from "../../libs/fetchStakingData";
+import fetchPercentageStaked from "../../libs/fetchPercentageStaked";
 
 const StakingData = (wallet:any) => {
   const [stakedData, setStakedData] = useState<any>({});
-  let percentageStaked = 0;
+  const [percentageStaked, setPercentageStaked] = useState<number>(0);
+
   useEffect(() => {
     if(wallet){
       fetchStakingData(setStakedData,wallet.wallet)
     }
   }, [wallet]);
+  useEffect(() => {
+      fetchPercentageStaked(setPercentageStaked)
+  }, []);
 
   return (
     <Box>
@@ -126,7 +131,7 @@ const StakingData = (wallet:any) => {
         <Box sx={{
           width: `calc(50% - 10px)`,
           background: `#333333`,
-          bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
+          boxShadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
           border: `none`,
           textAlign: `center`,
@@ -150,7 +155,7 @@ const StakingData = (wallet:any) => {
         <Box sx={{
           width: `calc(50% - 10px)`,
           background: `#333333`,
-          bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
+          boxShadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
           border: `none`,
           textAlign: `center`,
@@ -175,7 +180,7 @@ const StakingData = (wallet:any) => {
         <Box sx={{
           width: `calc(50% - 10px)`,
           background: `#333333`,
-          bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
+          boxShadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
           border: `none`,
           textAlign: `center`,
@@ -200,7 +205,7 @@ const StakingData = (wallet:any) => {
         <Box sx={{
           width: `calc(50% - 10px)`,
           background: `#333333`,
-          bosshadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
+          boxShadow: `0px 0px 5px 1px rgba(0, 0, 0, 0.25)`,
           borderRadius: `5px`,
           border: `none`,
           textAlign: `center`,

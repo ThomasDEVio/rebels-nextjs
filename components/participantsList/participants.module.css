@@ -1,0 +1,41 @@
+.MarketplaceBidHistory {
+  box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  padding: 15px 20px;
+  height: 90%;
+  min-width: 200px;
+  background-color: #333;
+  overflow: hidden;
+}
+.BidHistoryList {
+  max-height: 430px;
+  overflow: auto;
+}
+.MarketplaceBidHistory h4 {
+  margin: 0;
+  font-weight: 500;
+  color: #ffc000;
+}
+.MarketplaceBidHistory h5 {
+  color: #ffc000;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+.MarketplaceBidHistory div div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-right: 30px;
+}
+
+@media screen and (max-width: 768.9px) {
+  .MarketplaceBidHistory h4 {
+    display: none;
+  }
+  .MarketplaceBidHistory + h5 {
+    margin-top: 10px !important;
+    font-weight: normal !important;
+  }
+}

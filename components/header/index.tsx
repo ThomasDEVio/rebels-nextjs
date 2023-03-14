@@ -50,11 +50,11 @@ const Header = () => {
                 Staking
               </Typography>
             </Link>
-            {/* <Link href="/marketplace" className={styles.item}>
-                <Typography variant="h6" className={`${Path.pathname === "/marketplace" ? "colorffc" : "colorfff"}`}>
-                  Marketplace
-                </Typography>
-            </Link> */}
+            <Link href="/marketplace" className={styles.item}>
+              <Typography variant="h6" className={`${Path.pathname === "/marketplace" ? "colorffc" : "colorfff"}`}>
+                Marketplace
+              </Typography>
+            </Link>
           </div>
           <div className={styles.desktopSocialsContainer}>
             <Link className={styles.twitter_icon} href="https://twitter.com/Rebels__nft">
@@ -65,34 +65,42 @@ const Header = () => {
             </Link>
           </div>
           <div>
-            <ConnectButton />
+            {!flag && <ConnectButton />}
           </div>
         </div>
       </div>
       <Box ref={hideMenu} className={styles.hide_items}>
         <div className={styles.hide_items_wrapper}>
-          <ConnectButton />
+          {flag && <ConnectButton />}
 
           <Link href="/" className={styles.item} onClick={() => setFlag(!flag)}>
             <Button className={`${Path.pathname === "/" ? "colorffc" : ""}`}>
-              <Typography variant="h4" style={{textTransform:"capitalize"}}>Home</Typography>
+              <Typography variant="h4" style={{ textTransform: "capitalize" }}>
+                Home
+              </Typography>
             </Button>
           </Link>
           <Link href="/about" className={styles.item} onClick={() => setFlag(!flag)}>
             <Button className={`${Path.pathname === "/about" ? "colorffc" : ""}`}>
-              <Typography variant="h4" style={{textTransform:"capitalize"}}>About</Typography>
+              <Typography variant="h4" style={{ textTransform: "capitalize" }}>
+                About
+              </Typography>
             </Button>
           </Link>
           <Link href="/staking" className={styles.item} onClick={() => setFlag(!flag)}>
             <Button className={`${Path.pathname === "/staking" ? "colorffc" : ""}`}>
-              <Typography variant="h4" style={{textTransform:"capitalize"}}>Staking</Typography>
+              <Typography variant="h4" style={{ textTransform: "capitalize" }}>
+                Staking
+              </Typography>
             </Button>
           </Link>
-          {/* <Link href="/marketplace" className={styles.item} onClick={() => setFlag(!flag)}>
-              <Button className={`${Path.pathname === "/marketplace" ? "colorffc" : ""}`}>
-                <Typography variant="h4" style={{textTransform:"capitalize"}}>Marketplace</Typography>
-              </Button>
-          </Link> */}
+          <Link href="/marketplace" className={styles.item} onClick={() => setFlag(!flag)}>
+            <Button className={`${Path.pathname === "/marketplace" ? "colorffc" : ""}`}>
+              <Typography variant="h4" style={{ textTransform: "capitalize" }}>
+                Marketplace
+              </Typography>
+            </Button>
+          </Link>
           <div className={styles.menu_foot_items}>
             <Link className={styles.menu_foot_item} href="https://twitter.com/Rebels__nft">
               <Image alt="" src={twitter_b} width={20} height={16} />

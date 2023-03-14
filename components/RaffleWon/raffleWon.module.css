@@ -1,0 +1,34 @@
+.raffleEnded > div {
+  background-color: #151414;
+  border-radius: 5px;
+  text-align: center;
+  padding: 70px 40px !important;
+  border: 1px solid #ffc000;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+}
+.raffleEnded h4 {
+  margin: 5px 0 !important;
+}
+.raffleEnded > div > h4:first-of-type {
+  color: #ffc000;
+}
+.raffleEnded h4:last-of-type {
+  word-break: break-all;
+}
+.raffleEnded h4:last-of-type span {
+  display: block;
+  padding: 5px 0;
+}
+.raffleEnded h4 + span {
+  font-weight: bold;
+}
+
+
+@media (max-width: 768.9px) { 
+  .raffleEnded > div {
+    padding: 40px !important;
+  }
+}
+
+  

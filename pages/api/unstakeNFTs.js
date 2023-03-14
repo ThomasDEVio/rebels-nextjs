@@ -69,6 +69,7 @@ export default async function handle(req, res) {
       });
 
       if (update) {
+        console.log("Unstaked NFT: " + name + " for wallet: " + wallet)
         return "Unstaked";
       } else {
         return "Error";

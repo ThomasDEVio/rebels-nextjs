@@ -2,7 +2,15 @@
 .react-multiple-carousel__arrow--left {
   display: none !important;
 }
-
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 .react-multi-carousel-dot-list {
   bottom: auto !important;
   margin-top: 21px !important;
@@ -13,27 +21,49 @@
 }
 
 .react-multi-carousel-dot--active button {
-  background-color: #FFC000 !important;
+  background-color: #ffc000 !important;
 }
 
-.colorffc{
-  color: #FFC000 !important;
+.colorffc {
+  color: #ffc000 !important;
 }
-.colorfff{
+.colorfff {
   color: #fff !important;
 }
 .bgcolorFFC {
-  background: #FFC000!important;
-  color: #151414!important;
+  background: #ffc000 !important;
+  color: #151414 !important;
 }
 
 .bgcolor333 {
-  background: #333333!important;
-  color: #FFC000!important;
+  background: #333333 !important;
+  color: #ffc000 !important;
 }
-.cosmodal_className{
-  z-index: 999!important;
+.cosmodal_className {
+  z-index: 999 !important;
 }
-a{
+a {
   text-decoration: none;
+}
+
+.yellowHeading {
+  margin: -20px auto -10px;
+  color: #ffc000;
+}
+.yellowHeading + h5 {
+  margin: 20px auto;
+}
+.yellowButton {
+  background: #333333;
+  border: 1px solid #ffc000;
+  border-radius: 5px;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.035em;
+  color: #ffc000;
+  padding: 13px 60px;
+  margin-bottom: -10px;
 }

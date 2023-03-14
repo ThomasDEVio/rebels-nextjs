@@ -18,14 +18,22 @@ const About = () => {
             <div className={styles.text_wrapper} style={{ marginTop: "10px" }}>
               <div className={styles.text_bar1}>
                 <Typography variant="h7" className={styles.lettersping}>
-                  <span className={styles.span700}>Rebels NFT</span>&nbsp; is a community-driven project building out a diversified DeFi ecosystem and
-                  innovative NFT staking Dapp supporting the Stargaze blockchain. 50% of the genesis mint was used for ecosystem development and DeFi
-                  investments such as NFTs, and yield staking which continue providing yield and profits for the treasury.
+                  <span className={styles.span700}>Rebels NFT</span>&nbsp;is a community-driven project building out a diversified DeFi ecosystem and
+                  innovative NFT Staking System supporting multiple networks. Rebels have partnered with Space Skellies and set up a Stargaze
+                  Validator Node with commissions going to holders.
                 </Typography>
-                <div className={styles.text_mt61}>
+                <div style={{ marginTop: "20px" }}>
                   <Typography variant="h7" className={styles.lettersping}>
-                    <span className={styles.span700}>Our Mission</span>&nbsp;is to bring together a community of likeminded people and creating an
-                    ecosystem which supports and fosters the burgeoning NFT scene on Stargaze.
+                    <span className={styles.span700}>Rebels treasury</span>&nbsp;has also staked STARS, JUNO, TORI, EVMOS which continue providing
+                    yield and profits for the treasury and our NFT holders. The treasury also purchases Blue Chip NFTs to add into the vault.
+                    Everything we do within the ecosystem is executed with a long term, balanced outlook and with input from the Rebels community.
+                  </Typography>
+                </div>
+                <div style={{ marginTop: "20px" }}>
+                  <Typography variant="h7" className={styles.lettersping}>
+                    <span className={styles.span700}>Our Mission</span>&nbsp;is to bring together a community of likeminded people, partnering with
+                    High Quality NFT projects across networks and creating an ecosystem which supports and fosters the burgeoning NFT Web3 scene
+                    within the crypto space.
                   </Typography>
                 </div>
               </div>
@@ -76,7 +84,7 @@ const About = () => {
                     </div>
 
                     <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20}/>
+                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
                     </Link>
                   </div>
                 );
@@ -105,7 +113,7 @@ const About = () => {
                     </div>
 
                     <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20}/>
+                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
                     </Link>
                   </div>
                 );

@@ -16,10 +16,10 @@ const CheckModal = ({ setCheckModalOpen, checkModalOpen }: any) => {
             <div className={styles.check_container}>
               <div className={styles.popup_wrapper}>
                 <Image alt="Close" className={styles.popup_close} onClick={() => setPopup(false)} src={closeImg} width={14} height={14}/>
-                <Typography variant="h3">PURCHASE CONFIRMED</Typography>
+                <Typography variant="h3">Purchase Confirmed</Typography>
                 <Link href="/marketplace">
                   <Button className={styles.marketplace_btn}>
-                    <Typography variant="h5">BACK TO MARKETPLACE</Typography>
+                    <Typography variant="h5">Back to Marketplace</Typography>
                   </Button>
                 </Link>
               </div>
@@ -29,14 +29,14 @@ const CheckModal = ({ setCheckModalOpen, checkModalOpen }: any) => {
           )}
           <div className={styles.check_wrapper}>
             <div className={styles.title_bar}>
-              <Typography variant="h2">CHECKOUT</Typography>
+              <Typography variant="h2">Checkout</Typography>
               <Image alt="Close" className={styles.check_close} onClick={() => setCheckModalOpen(false)} src={closeImg} width={14} height={14}/>
             </div>
             <div className={styles.sub_block}>
               <div className={styles.sub_block_wrapper}>
                 <div style={{ marginTop: "20px" }}>
                   <Typography variant="h5" sx={{ fontWeight: "400" }}>
-                    MY amount of RBS available for purchase
+                    RBL available 
                   </Typography>
                   <Typography variant="h5" sx={{ color: "#FFC000" }}>
                     1000 RBS

@@ -11,10 +11,10 @@
   background: #22222252;
   overflow: auto;
   overflow-x: hidden;
-  z-index: 100;
+  z-index: 9999;
 
   .product_container {
-    max-width: 1000px;
+    max-width: 1170px;
     width: 100%;
     background: #151414;
     border: 1px solid #FFC000;
@@ -32,7 +32,7 @@
     }
 
     .modal_wrapper {
-      max-width: 950px;
+      max-width: 95%;
       width: 100%;
       margin: 29px 24px 22px 24px;
       display: flex;
@@ -78,7 +78,7 @@
       }
 
       .rectangle150 {
-        max-width: 470px;
+        max-width: 100%;
         width: 100%;
         height: 78px;
         margin: 13px 0px;
@@ -105,14 +105,12 @@
         justify-content: space-between;
 
         .close_btn {
-          height: 20px;
           cursor: pointer;
+          transform: scale(1.35);
         }
       }
 
       .buybtn_wrapper {
-        max-width: 438px;
-        width: 100%;
         padding: 14px 16px;
         border: 1px solid #FFC000;
         box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
@@ -127,25 +125,26 @@
 
         .buynow_btn {
           width: 100%;
-          height: 30px;
+          height: 40px;
           margin-top: 13px;
+          text-transform: capitalize;
           background: #333333;
-          border: 1px solid #FFC000;
           border-radius: 5px;
-          color: #FFC000;
+          color: #333333;
+          background-color: #FFC000;
         }
       }
     }
 
     .sub_block_wrapper {
-      width: 95%;
       margin: 20px auto;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
 
       .block {
-        max-width: 133px;
+        max-width: calc(33.33% - 7px);
+        box-sizing: border-box;
         width: 100%;
         padding: 7px 10px 15px 7px;
         background: #333333;
@@ -156,9 +155,8 @@
     }
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1170px) {
     display: block;
-    z-index: 1;
 
     .product_container {
       max-width: 500px;
@@ -225,4 +223,30 @@
       }
     }
   }
+}
+
+.left_block{
+  max-width: 30%;
+}
+.left_block h5{
+  display: inline-block;
+}
+
+.left_block + .right_block{
+  max-width: 70%!important;
+  padding-left: 20px;
+  display: block!important;
+}
+
+.raffleRightsideDoubleContainer{
+  display: flex;
+  justify-content: space-between;
+  align-items: top;
+}
+.raffleRightsideDoubleContainer > div:first-of-type{
+  padding-right: 25px;
+}
+
+.raffleContainer .left_block img{
+  margin-bottom: 15px;
 }

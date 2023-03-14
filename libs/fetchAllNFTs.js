@@ -7,6 +7,7 @@ export default function fetchAllNFTs(setNftLists, wallet, data) {
     setLists(data);
   } else {
     try {
+      console.log('this is the wallet', wallet)
       //fetching all NFTs from the DB
       fetch(`${process.env.NEXT_PUBLIC_WHOLEPATH_FETCH}/api/getNFTsFromDatabase?wallet=${wallet}`, { signal })
         .then((response) => response.json())
@@ -14,6 +15,8 @@ export default function fetchAllNFTs(setNftLists, wallet, data) {
           if (data?.nftsFromDB?.length > 0) {
             let nftsFromDB = data.nftsFromDB;
             setLists(nftsFromDB);
+          }else{
+            setNftLists([]);
           }
         });
     } catch (error) {

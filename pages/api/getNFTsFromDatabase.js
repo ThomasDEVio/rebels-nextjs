@@ -5,12 +5,12 @@ export default async function handle(req, res) {
     try {
       let wallet = req.query.wallet.toLowerCase();
 
-      // await fetch(`${process.env.ABSOLUTE_URL}/api/refreshTokensOfWallet?wallet=${wallet}`, {
-      //   method: "GET",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      // });
+      await fetch(`${process.env.ABSOLUTE_URL}/api/refreshTokensOfWallet?wallet=${wallet}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       if (wallet.length == 44) {
         let data = await getNFTsForWallet(wallet);
         if (data.nftsFromDB.length == 0) {

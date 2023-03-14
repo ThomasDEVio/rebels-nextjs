@@ -10,6 +10,9 @@ import fetchAllNFTs from "../../libs/fetchAllNFTs";
 import stakeNFTs from "../../libs/stakeNFTsHelper";
 import unstakeNFTs from "../../libs/unstakeNFTsHelper";
 
+//disable eslint
+/* eslint-disable */
+
 const Staking = () => {
   const { address } = useWallet();
   let wallet = address;
@@ -24,6 +27,7 @@ const Staking = () => {
     isUnStake: false,
     isUnStakeAll: false,
   });
+  const [unstakeAllConfirmation, setUnstakeAllConfirmation] = useState(false);
 
   const [isTab, setTab] = useState({
     stake: true,
@@ -32,11 +36,29 @@ const Staking = () => {
   useEffect(() => {
     if (wallet?.length === 44) {
       fetchAllNFTs(setNftLists, wallet);
+      console.log("wallet changed");
     } else {
       //if wallet is not connected
-      setNftLists([]);
+      setNftLists([]); 
     }
   }, [wallet]);
+
+  useEffect(() => {
+    if (unstakeAllConfirmation) {
+      // console.log('unstaking all', unstakeAllConfirmation);
+      handleUnstakeAll();
+      //close modal
+      setOpenModal(false);
+      setUnstakeAllConfirmation(false);
+      setModalStake({
+        ...isModalStake,
+        isStake: false,
+        isStakeAll: false,
+        isUnStake: false,
+        isUnStakeAll: false,
+      });
+    }
+  }, [unstakeAllConfirmation]);
 
   useEffect(() => {
     let stakedListTemp = new Array();
@@ -57,7 +79,7 @@ const Staking = () => {
 
   async function handleStakeAll() {
     const stakingResponse = await stakeNFTs({}, wallet);
-    console.log(stakingResponse)
+    console.log(stakingResponse);
     if (stakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
@@ -67,30 +89,25 @@ const Staking = () => {
         isUnStake: false,
         isUnStakeAll: false,
       });
-      fetchAllNFTs(setNftLists, wallet,stakingResponse.data);
+      fetchAllNFTs(setNftLists, wallet, stakingResponse.data);
     } else {
       console.log("handleStakeAll");
       console.log(stakingResponse.status);
       console.log(stakingResponse.message);
     }
   }
+
   async function handleUnstakeAll() {
-    const unstakingResponse = await unstakeNFTs({}, wallet);
-    console.log(unstakingResponse)
-    if (unstakingResponse.status === "success") {
-      setOpenModal(true);
-      setModalStake({
-        ...isModalStake,
-        isStake: false,
-        isStakeAll: false,
-        isUnStake: false,
-        isUnStakeAll: true,
-      });
-      fetchAllNFTs(setNftLists, wallet, unstakingResponse.data);
-    } else {
-      console.log("handleUnstakeAll");
-      console.log(unstakingResponse.status);
-      console.log(unstakingResponse.message);
+    if (unstakeAllConfirmation) {
+      const unstakingResponse = await unstakeNFTs({}, wallet);
+      console.log(unstakingResponse);
+      if (unstakingResponse.status === "success") {
+        fetchAllNFTs(setNftLists, wallet, unstakingResponse.data);
+      } else {
+        console.log("handleUnstakeAll");
+        console.log(unstakingResponse.status);
+        console.log(unstakingResponse.message);
+      }
     }
   }
   async function handleStaking(item: any) {
@@ -98,11 +115,10 @@ const Staking = () => {
     if (stakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
-        ...isModalStake,
-        isStake: true,
-        isStakeAll: false,
         isUnStake: false,
         isUnStakeAll: false,
+        isStakeAll: false,
+        isStake: true,
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
@@ -117,11 +133,10 @@ const Staking = () => {
     if (unstakingResponse.status === "success") {
       setOpenModal(true);
       setModalStake({
-        ...isModalStake,
-        isStake: false,
-        isStakeAll: false,
         isUnStake: true,
         isUnStakeAll: false,
+        isStakeAll: false,
+        isStake: false,
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
@@ -224,7 +239,6 @@ const Staking = () => {
                   cursor: `pointer`,
                   border: `none`,
                   userSelect: `none`,
-
                 }}
               >
                 Stake All
@@ -380,7 +394,13 @@ const Staking = () => {
               </Typography>
               <Box
                 onClick={() => {
-                  handleUnstakeAll();
+                  setOpenModal(true);
+                  setModalStake({
+                    isUnStakeAll: true,
+                    isStakeAll: false,
+                    isUnStake: false,
+                    isStake: false,
+                  });
                 }}
                 component={`button`}
                 sx={{
@@ -891,7 +911,6 @@ const Staking = () => {
               border: `1px solid #FFC000`,
               color: `#FFC000`,
               userSelect: `none`,
-
             }}
           >
             Stake All
@@ -918,7 +937,13 @@ const Staking = () => {
         >
           <Box
             onClick={() => {
-              handleUnstakeAll();
+              setOpenModal(true);
+              setModalStake({
+                isUnStakeAll: true,
+                isStakeAll: false,
+                isUnStake: false,
+                isStake: false,
+              });
             }}
             component={`button`}
             sx={{
@@ -946,6 +971,7 @@ const Staking = () => {
         handleUnstake={handleUnstake}
         handleStakeAll={handleStakeAll}
         handleUnstakeAll={handleUnstakeAll}
+        setUnstakeAllConfirmation={setUnstakeAllConfirmation}
         isModalStake={isModalStake}
       />
     </Box>

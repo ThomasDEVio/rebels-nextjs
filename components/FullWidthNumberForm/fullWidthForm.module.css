@@ -1,0 +1,57 @@
+.fullWidthNumber {
+  display: flex;
+  text-align: center;
+  justify-content: space-between;
+  font-weight: 600;
+  margin: 10px auto 0;
+  padding: 7px 20px!important;
+  border: 1px solid #ffc000;
+  outline: none;
+  border-radius: 2px;
+  padding: 0 10px;
+  max-width: 100% !important;
+  align-items: center;
+}
+.fullWidthNumber button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: #fff!important;
+  font-size: 1.5rem;
+
+}
+.fullWidthNumber button:first-of-type {
+  position: relative;
+  top: -2px;
+}
+
+.fullWidthNumber input {
+  appearance: none;
+  border: none !important;
+  text-align: center;
+  background-color: transparent;
+  color: #fff;
+  font-size: 20px;
+  outline: none;
+}
+.fullWidthNumber input::-webkit-outer-spin-button,
+.fullWidthNumber input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+@media screen and (max-width: 768.9px) {
+  .fullWidthNumber {
+    display: flex;
+    justify-content: space-between;
+  }
+  .fullWidthNumber input {
+    font-size: 1.2rem;
+  }
+
+}
+/* Firefox */
+input.fullWidthNumber[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

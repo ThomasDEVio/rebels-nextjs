@@ -7,30 +7,33 @@ import Typography from "@mui/material/Typography";
 import { useEffect } from "react";
 
 const style = {
-  position: "absolute" as "absolute",
+  position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 360,
   bgcolor: "#151414",
   border: "2px solid #FFC000",
-  bosshadow: 24,
+  boxShadow: 24,
   borderRadius: `5px`,
-  padding: `36px 0px`,
+  padding: `36px 15px`,
+  maxWidth: "70%",
+  width: "360px",
+  zIndex: 9999,
 };
 
 const CustomModal = (props: any) => {
-  const { isOpenModal, closeModal, isModalStake } = props;
+  const { isOpenModal, closeModal, isModalStake,setUnstakeAllConfirmation } = props;
+
   useEffect(() => {
     //close modal after 2 seconds
-    if (isModalStake.isStake || isModalStake.isUnStake || isModalStake.isStakeAll || isModalStake.isUnStakeAll) {
+    if (isModalStake.isStake || isModalStake.isStakeAll || isModalStake.isUnStake) {
       const timer = setTimeout(() => {
         closeModal();
       }, 1000);
       return () => clearTimeout(timer);
     }
+
   }, [isModalStake, closeModal]);
-  
 
   return (
     <Modal
@@ -55,18 +58,32 @@ const CustomModal = (props: any) => {
               fontWeight: 800,
             }}
           >
-            {isModalStake.isStake &&
-              `Your NFT has been staked successfully`}
-            {isModalStake.isStakeAll &&
-              `Your NFTs have been staked successfully`}
-              {isModalStake.isUnStake &&
-              `Your NFT has been unstaked successfully`}
-            {isModalStake.isUnStakeAll &&
-              `Your NFTs have been unstaked successfully`}
+            {isModalStake.isStake && `Your NFT has been staked successfully`}
+            {isModalStake.isStakeAll && `Your NFTs have been staked successfully`}
+            {isModalStake.isUnStake && `Your NFT has been unstaked successfully`}
           </Typography>
+          <div style={{ color: "white", textAlign: "center" }}>
+            {isModalStake.isUnStakeAll && <UnstakeAllSection setUnstakeAllConfirmation={setUnstakeAllConfirmation}/>}
+          </div>
         </Box>
       </Fade>
     </Modal>
   );
 };
 export default CustomModal;
+
+
+function UnstakeAllSection(props:any) {
+  const { setUnstakeAllConfirmation } = props;
+  return (
+    <div>
+      <h2 className="yellowHeading">warning</h2>
+      <h5>You are about to unstake all your NFTs</h5>
+      <div>
+        <button onClick={() => setUnstakeAllConfirmation(true)} className="yellowButton">
+          Confirm
+        </button>
+      </div>
+    </div>
+  );
+}

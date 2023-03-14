@@ -1,5 +1,4 @@
-import prisma from "../../components/prisma";
-import { verifyKeplrSignature } from "@hanchon/evmos-keplr-message-verifier";
+// import prisma from "../../components/prisma";
 const {Buffer} = require('buffer');
 
 const Cosmos = require('@keplr-wallet/cosmos');

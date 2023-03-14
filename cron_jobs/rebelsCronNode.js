@@ -1,6 +1,7 @@
 var cron = require("node-cron");
 const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
+const fetch = require("node-fetch");
 
 const rebels_address = process.env.REBELS_ADDRESS;
 const onna_address = process.env.ONNA_ADDRESS;
@@ -123,7 +124,7 @@ async function refreshOwnersOfAllNFTs(which_collection) {
   const nfts = await prisma.nfts.findMany({
     where: {
       collection: which_collection,
-      wallet: { not: "" },
+      // wallet: { not: "" },
     },
   });
 
@@ -131,6 +132,7 @@ async function refreshOwnersOfAllNFTs(which_collection) {
     let token_id = nfts[i - 1].token_id;
     const result = await getOwnerOfNFT(contractAddress, token_id);
     if (result?.owner) {
+      // console.log("NFT " + token_id + " owner is " + result.owner + " (collection: " + which_collection)
       const nft = await prisma.nfts.findMany({
         where: {
           token_id,
@@ -191,32 +193,34 @@ async function refreshOwnersOfAllNFTs(which_collection) {
         console.log(`Failed to update NFT ${which_collection} ${token_id} from ${from} to ${result.owner}`);
       }
     } else {
+      // console.log('perhaps burned? ', token_id, which_collection)
       //set the wallet to empty string
-      const update_nft = await prisma.nfts.updateMany({
-        where: {
-          token_id: token_id,
-          collection: which_collection,
-        },
-        data: {
-          wallet: "",
-          staked: false,
-          date_staked: undefined,
-          points_balance: 0,
-          points_earned: 0,
-          points_spent: 0,
-          latest_change: new Date().getTime().toString(),
-        },
-      });
-      if (update_nft) {
-        // console.log("Probably burned tokenId, set wallet to empty " + token_id, which_collection);
-        // maybe in future, for now its okay like this
-      }
+      // const update_nft = await prisma.nfts.updateMany({
+      //   where: {
+      //     token_id: token_id,
+      //     collection: which_collection,
+      //   },
+      //   data: {
+      //     wallet: "",
+      //     staked: false,
+      //     date_staked: undefined,
+      //     points_balance: 0,
+      //     points_earned: 0,
+      //     points_spent: 0,
+      //     latest_change: new Date().getTime().toString(),
+      //   },
+      // });
+      // if (update_nft) {
+      //   console.log("Probably burned tokenId, set wallet to empty " + token_id, which_collection);
+      //   // maybe in future, for now its okay like this
+      // }
     }
   }
 }
 
 async function getOwnerOfNFT(contractAddress, tokenID) {
   try {
+    await sleep(10)
     //make api call to our api/getOwnerOfNFT
     return await fetch(`${process.env.ABSOLUTE_URL}/api/getOwnerOfNFT?contractAddress=${contractAddress}&tokenID=${tokenID}`, {
       method: "GET",
@@ -229,7 +233,9 @@ async function getOwnerOfNFT(contractAddress, tokenID) {
         return data;
       });
   } catch (error) {
-    console.log(error);
+    // console.log(error);
+    console.log("Error getting owner of NFT " + tokenID + " " + contractAddress);
+    return false;
   }
 }
 
@@ -271,6 +277,6 @@ cron.schedule("0 0 * * *", async () => {
 });
 
 
-console.log("rebelsCronNode.js for stargaze V2023 feb has started! ");
+console.log("rebelsCronNode.js for stargaze V2023 feb has started! --burning disabled ");
 
 startOwnersRefresh();

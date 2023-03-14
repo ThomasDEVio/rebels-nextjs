@@ -7,10 +7,10 @@ const CustomSort = (props: any) => {
     setNftLists
   } = props
 
-  const [isHighPrice, setHightPrice] = useState(false) // set state value from highprice to lowprice
+  const [isHighPrice, setHighPrice] = useState(false) // set state value from highprice to lowprice
 
   const handleSort = () => {
-    setHightPrice(!isHighPrice)
+    setHighPrice(!isHighPrice)
 
     if (isHighPrice) {
       const newSort = nftLists.sort((item1: any, item2: any) => item2.price - item1.price)
