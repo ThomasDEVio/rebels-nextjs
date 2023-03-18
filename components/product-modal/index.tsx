@@ -1,4 +1,3 @@
-import "./product.module.scss";
 import styles from "./product.module.scss";
 import RaffleModal from "./raffleModal";
 import OtherModal from "./otherModal";

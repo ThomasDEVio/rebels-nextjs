@@ -17,6 +17,6 @@
     "target": "es5",
     "downlevelIteration": true
   },
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules2"],
   "include": ["env.d.ts", "next-env.d.ts", "**/*.ts", "**/*.tsx", "pages/getOwner.jsx"]
 }

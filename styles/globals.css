@@ -1,3 +1,7 @@
+body{
+  overflow-x: hidden!important;
+}
+
 .react-multiple-carousel__arrow--right,
 .react-multiple-carousel__arrow--left {
   display: none !important;
@@ -66,4 +70,10 @@ a {
   color: #ffc000;
   padding: 13px 60px;
   margin-bottom: -10px;
+}
+
+button:disabled{
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.5;
 }

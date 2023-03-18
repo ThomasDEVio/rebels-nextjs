@@ -1,7 +1,5 @@
-// import prisma from "../../components/prisma";
 const {Buffer} = require('buffer');
-
-const Cosmos = require('@keplr-wallet/cosmos');
+import {verifyADR36Amino} from "../../libs/keplrSucks/verifyADRMessage";
 
 export default async function handle(req, res) {
   if (req.method === "POST") {
@@ -21,20 +19,23 @@ export default async function handle(req, res) {
 }
 
 async function verifyMessage(object) {
-    let signature = object.signature.signature;
+    let signature = object.signature;
     let address = object.address;
-    let key = object.signature.pub_key;
+    let key = object.pub_key;
 
-    const msg = "somethinggf";   
+    var msg = "Signn";
     const prefix = "stars"; // change prefix for other chains...
     
     const signatureBuffer = Buffer.from(signature, 'base64');
     
     const uint8Signature = new Uint8Array(signatureBuffer); // Convert the buffer to an Uint8Array
     
-    const pubKeyValueBuffer = Buffer.from(key.value, 'base64'); // Decode the base64 encoded value
+    const pubKeyValueBuffer = Buffer.from(key, 'base64'); // Decode the base64 encoded value
     
     const pubKeyUint8Array = new Uint8Array(pubKeyValueBuffer); // Convert the buffer to an Uint8Array
-    const isRecovered = Cosmos.verifyADR36Amino(prefix, address, msg, pubKeyUint8Array, uint8Signature);
+    const isRecovered =  verifyADR36Amino(prefix, address, msg, pubKeyUint8Array, uint8Signature);
     return isRecovered
 }
+
+
+

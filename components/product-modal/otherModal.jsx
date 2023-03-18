@@ -157,7 +157,7 @@ export default function RaffleModal(props) {
                   <Typography variant="h4" sx={{ fontWeight: "400" }}>
                     Price:{" "}
                   </Typography>
-                  &nbsp;50 RBS
+                  &nbsp;50 RBL
                 </Typography>
                 <Typography
                   variant="h5"

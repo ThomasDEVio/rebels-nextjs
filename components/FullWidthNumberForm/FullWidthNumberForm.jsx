@@ -3,14 +3,14 @@ import styles from "./fullWidthForm.module.css";
 
 /* eslint-disable react/no-unstable-nested-components  */
 export default function FullWidthNumberForm(props) {
-  const [count, setCount] = useState(1);
-  const { ticket_cap, autoFocus } = props;
+  // const [count, setCount] = useState(1);
+  const { ticket_cap, autoFocus, setQuantity, quantity } = props;
 
   function Child(props) {
     const { ticket_cap } = props;
     const decrement = useCallback(
       () =>
-        setCount((oldCount) => {
+      setQuantity((oldCount) => {
           if (oldCount <= 1) {
             return oldCount;
           }
@@ -20,7 +20,7 @@ export default function FullWidthNumberForm(props) {
     );
     const increment = useCallback(
       () =>
-        setCount((oldCount) => {
+      setQuantity((oldCount) => {
           if (ticket_cap > 0) {
             if (oldCount >= ticket_cap) {
               return oldCount;
@@ -41,21 +41,21 @@ export default function FullWidthNumberForm(props) {
           <input
             type="number"
             autoFocus={autoFocus}
-            onChange={(e) => setCount(parseInt(e.target.value))}
+            onChange={(e) => setQuantity(parseInt(e.target.value))}
             name="item_amount"
             min="1"
             max={ticket_cap}
-            defaultValue={count}
+            defaultValue={quantity}
             required
           />
         ) : (
           <input
             type="number"
             autoFocus={autoFocus}
-            onChange={(e) => setCount(parseInt(e.target.value))}
+            onChange={(e) => setQuantity(parseInt(e.target.value))}
             name="item_amount"
             min="1"
-            defaultValue={count}
+            defaultValue={quantity}
             required
           />
         )}

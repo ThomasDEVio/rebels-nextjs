@@ -81,6 +81,7 @@ function MyApp({ Component, pageProps }) {
         enabledWalletTypes={[WalletType.Keplr, WalletType.WalletConnectKeplr]}
         preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
         classNames={classes}
+        localStorageKey="keplr_wallet"
         walletConnectClientMeta={walletConnectMetadata}
         showEnablingModalOnAutoconnect={false}
       >

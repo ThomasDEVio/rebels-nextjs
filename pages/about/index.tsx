@@ -74,18 +74,18 @@ const About = () => {
                     <div className={styles.card_text_body}>
                       <div className={styles.card_text}>
                         <Typography variant="h7">
-                          <Link href="#">
-                            <span className={styles.nft_name}>{item.nftname}</span>
-                          </Link>
+                          <span className={styles.nft_name}>{item.teammember_name}</span>
                           <div className={styles.sub_name}>{item.subname}</div>
                           {item.text}
                         </Typography>
                       </div>
                     </div>
 
-                    <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
-                    </Link>
+                    {item.twitterLink && (
+                      <Link href={item.twitterLink}>
+                        <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
+                      </Link>
+                    )}
                   </div>
                 );
               })}
@@ -102,19 +102,18 @@ const About = () => {
                     <div className={styles.card_text_body}>
                       <div className={styles.card_text}>
                         <Typography variant="h7">
-                          <Link href="#">
-                            <span className={styles.nft_name}>{item.nftname}</span>
-                          </Link>
-                          <br />
+                          <span className={styles.nft_name}>{item.teammember_name}</span>
                           <div className={styles.sub_name}>{item.subname}</div>
                           {item.text}
                         </Typography>
                       </div>
                     </div>
 
-                    <Link href="#">
-                      <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
-                    </Link>
+                    {item.twitterLink && (
+                      <Link href={item.twitterLink}>
+                        <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
+                      </Link>
+                    )}
                   </div>
                 );
               })}

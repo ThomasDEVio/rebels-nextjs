@@ -57,10 +57,10 @@ const Header = () => {
             </Link>
           </div>
           <div className={styles.desktopSocialsContainer}>
-            <Link className={styles.twitter_icon} href="https://twitter.com/Rebels__nft">
+            <Link href="https://twitter.com/Rebels__nft">
               <Image alt="" src={twitter_b} width={20} height={16} />
             </Link>
-            <Link className={styles.discord_icon} href="https://discord.gg/DQDBGVx2FB">
+            <Link href="https://discord.gg/DQDBGVx2FB">
               <Image alt="" src={discord_b} width={21} height={16} />
             </Link>
           </div>

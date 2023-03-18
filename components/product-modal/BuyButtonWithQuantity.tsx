@@ -8,13 +8,14 @@ import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 
 export default function BuyButtonWithQuantity(props: any) {
-    const { object } = props;
+    const { object,setOpen } = props;
     const [checkModalOpen, setCheckModalOpen] = useState(false);
+    const [quantity, setQuantity] = useState(1);
   
     let pricePerTicket = object.price;
-    return (
+    return ( 
       <>
-        <CheckModal setCheckModalOpen={setCheckModalOpen} checkModalOpen={checkModalOpen} />
+        <CheckModal setCheckModalOpen={setCheckModalOpen} checkModalOpen={checkModalOpen} setOpen={setOpen} object={object} quantity={quantity} />
         <Box className={styles.buybtn_wrapper}>
           <Box className={styles.text_bar}>
             <Typography
@@ -43,7 +44,7 @@ export default function BuyButtonWithQuantity(props: any) {
               </b>
             </Typography>
           </Box>
-          <FullWidthNumberForm ticket_cap={object.ticket_cap} />
+          <FullWidthNumberForm ticket_cap={object.ticket_cap} setQuantity={setQuantity} quantity={quantity} />
           <Button className={styles.buynow_btn} onClick={() => setCheckModalOpen(true)}>
             <Typography variant="h6" sx={{ fontSize: "14px" }}>
               Buy Tickets

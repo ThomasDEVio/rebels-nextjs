@@ -10,6 +10,7 @@ import ParticipantsList from "../participantsList/participantsList";
 import { useWallet } from "@noahsaso/cosmodal";
 import RaffleWon from "../RaffleWon/RaffleWon";
 import BuyButtonWithQuantity from "./BuyButtonWithQuantity";
+import DescriptionForRaffle from "./DescriptionForRaffle";
 /*eslint-disable @next/next/no-img-element */
 
 export default function RaffleModal(props: any) {
@@ -40,7 +41,7 @@ export default function RaffleModal(props: any) {
     },
     {
       name: "Pants",
-      text: "Legendary CLoak Burgundy",
+      text: "Legendary Cloak Burgundy",
     },
     {
       name: "Back Weapons",
@@ -90,7 +91,7 @@ export default function RaffleModal(props: any) {
       value: totalPlayersCount,
     },
     {
-      title: "Total tickets sold",
+      title: "Tickets sold",
       value: totalTicketsPurchased,
     },
   ];
@@ -125,10 +126,10 @@ export default function RaffleModal(props: any) {
               style={{ maxWidth: "466px", width: "100%", borderRadius: "5px 5px 0px 0px" }}
               src={process.env.NEXT_PUBLIC_PREFIX + "/" + object.image}
             />
-            <Typography variant="h5">Description</Typography>
-            <Typography variant="h5" sx={{ fontWeight: "400", lineHeight: "1.6rem", marginTop: "10px" }}>
-              {object.description}
-            </Typography>
+            {/* <DescriptionForRaffle object={object} /> */}
+            <div className={styles.hideOnMobile}>
+              <DescriptionForRaffle object={object} />
+            </div>
           </div>
           <Box className={styles.right_block}>
             <Box className={styles.center_block}>
@@ -163,12 +164,13 @@ export default function RaffleModal(props: any) {
 
             <div className={styles.raffleRightsideDoubleContainer}>
               <div>
-                {object.winner ? (
-                  <RaffleWon winner={object.winner} totalPlayers={totalPlayers} />
-                ) : (
-                  <BuyButtonWithQuantity object={object} />
-                )}
-
+                {object.winner ? 
+                <RaffleWon winner={object.winner} totalPlayers={totalPlayers} /> 
+                : 
+                <BuyButtonWithQuantity object={object} setOpen={setOpen}/>}
+                <div className={styles.hideOnDesktop+" "+styles.descriptionContainerForMobile}>
+                  <DescriptionForRaffle object={object} />
+                </div>
                 <Box className={styles.sub_block_wrapper}>
                   {metadataObject.map((item, idx) => {
                     return (
@@ -197,4 +199,3 @@ export default function RaffleModal(props: any) {
     </>
   );
 }
-

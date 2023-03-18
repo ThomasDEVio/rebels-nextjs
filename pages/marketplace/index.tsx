@@ -9,6 +9,12 @@ import { ProductModal } from "../../components";
 import styles from "./marketplace.module.scss";
 import { useWallet } from "@noahsaso/cosmodal";
 import fetchAllMarketplace from "../../libs/fetchAllMarketplace";
+import {AdSection,AdSectionSlider} from "../../components/AdSection/AdSection";
+
+export async function getServerSideProps() {
+  fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
+  return {props:{}};
+}
 
 const Marketplace = () => {
   const { address } = useWallet();
@@ -17,11 +23,11 @@ const Marketplace = () => {
   const [nftLists, setNftLists] = useState<any[]>([]);
   const [menuList, setMenuList] = useState([
     { id: 0, name: "raffle", isCheck: true },
-    // { id: 1, title: `Rebels`, isCheck: true },
-    // { id: 2, title: `Wolf Hunters`, isCheck: true },
-    // { id: 3, title: 'TSAS', isCheck: true },
-    // { id: 4, title: `PS Lab`, isCheck: true },
-    // { id: 5, title: `Fragments`, isCheck: true },
+    // { id: 1, name: `Rebels`, isCheck: true },
+    // { id: 2, name: `Wolf Hunters`, isCheck: true },
+    // { id: 3, name: 'TSAS', isCheck: true },
+    // { id: 4, name: `PS Lab`, isCheck: true },
+    // { id: 5, name: `Fragments`, isCheck: true },
   ]);
   const [object, setObject] = useState();
   const [nftShowlist, setNftShowList] = useState(false);
@@ -39,252 +45,256 @@ const Marketplace = () => {
     }
   }, [nftLists, menuList]);
 
-
   return (
-    <Box
-      sx={{
-        background: {
-          sm: `none`,
-          ss: `#222222`,
-        },
-      }}
-    >
-      <ProductModal setOpen={setOpen} open={isOpenModal} object={object} />
+    <>
+      <AdSection id={1} />
       <Box
         sx={{
-          maxWidth: {
-            lg: `1164px`,
-            ss: `90%`,
+          background: {
+            sm: `none`,
+            ss: `#222222`,
           },
-          margin: `0 auto`,
-          mt: 9,
-          pb: 3,
         }}
       >
-        <Typography
+        <ProductModal setOpen={setOpen} open={isOpenModal} object={object} />
+        <Box
           sx={{
-            display: {
-              sm: `none`,
-              ss: `block`,
+            maxWidth: {
+              lg: `1164px`,
+              ss: `90%`,
             },
-            textAlign: `center`,
-            fontFamily: "Montserrat",
-            fontWeight: 800,
-            fontSize: `20px`,
-            color: `#FFFFFF`,
-            textTransform: `uppercase`,
+            margin: `0 auto`,
+            mt: 9,
+            pb: 3,
           }}
         >
-          marketplace
-        </Typography>
-        <ProgressBar />
-        <StakingData wallet={wallet} />
-        <Box>
-          <Box
+        <AdSectionSlider />
+          <Typography
             sx={{
-              width: `100%`,
-              mt: 3,
+              display: {
+                sm: `none`,
+                ss: `block`,
+              },
+              textAlign: `center`,
+              fontFamily: "Montserrat",
+              fontWeight: 800,
+              fontSize: `20px`,
+              color: `#FFFFFF`,
+              textTransform: `uppercase`,
             }}
           >
+            marketplace
+          </Typography>
+          <ProgressBar />
+          <StakingData wallet={wallet} />
+          <Box>
             <Box
               sx={{
-                display: `flex`,
-                justifyContent: `space-between`,
-                alignItems: `center`,
-                padding: `11px 20px`,
-                background: `#151414`,
-                border: `1px solid #FFC000`,
-                borderRadius: `5px 5px 0px 0px`,
+                width: `100%`,
+                mt: 3,
               }}
             >
-              <Typography
-                sx={{
-                  display: {
-                    sm: `block`,
-                    ss: `none`,
-                  },
-                  fontFamily: "Montserrat",
-                  color: `white`,
-                  fontWeight: 800,
-                  fontSize: `18px`,
-                  textTransform: `uppercase`,
-                }}
-              >
-                Marketplace
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "Montserrat",
-                  fontWeight: 800,
-                  fontSize: `16px`,
-                  color: `white`,
-                }}
-              >
-                {nftLists.length} Items
-              </Typography>
               <Box
                 sx={{
                   display: `flex`,
+                  justifyContent: `space-between`,
                   alignItems: `center`,
-                  justifyContent: "center",
-                  gap: `8px`,
+                  padding: `11px 20px`,
+                  background: `#151414`,
+                  border: `1px solid #FFC000`,
+                  borderRadius: `5px 5px 0px 0px`,
                 }}
               >
-                <CustomFilter nftLists={nftLists} menuList={menuList} setMenuList={setMenuList} setNftLists={setNftLists} />
-                <CustomSort nftLists={nftLists} setNftLists={setNftLists} />
-              </Box>
-            </Box>
-
-            <Box
-              sx={{
-                mt: {
-                  sm: 0,
-                  ss: 2,
-                },
-                padding: {
-                  sm: `20px`,
-                  ss: 0,
-                },
-                background: `#222222;`,
-                position: `relative`,
-              }}
-            >
-              {!nftShowlist && (
-                <Box
+                <Typography
                   sx={{
-                    minHeight: {
-                      sm: `685px`,
-                      ss: `52vh`,
+                    display: {
+                      sm: `block`,
+                      ss: `none`,
                     },
-                    borderRadius: `0px 0px 5px 5px`,
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    fontFamily: "Montserrat",
+                    color: `white`,
+                    fontWeight: 800,
+                    fontSize: `18px`,
+                    textTransform: `uppercase`,
                   }}
                 >
-                  <Typography
-                    sx={{
-                      color: `#FFFFFF`,
-                      fontFamily: "Montserrat",
-                      fontWeight: 800,
-                      fontSize: `17px`,
-                      textTransform: `uppercase`,
-                    }}
-                  >
-                    there are no nfts to purchase{" "}
-                  </Typography>
-                </Box>
-              )}
-              {nftShowlist && (
+                  Marketplace
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "Montserrat",
+                    fontWeight: 800,
+                    fontSize: `16px`,
+                    color: `white`,
+                  }}
+                >
+                  {nftLists.length} Items
+                </Typography>
                 <Box
                   sx={{
                     display: `flex`,
-                    flexWrap: `wrap`,
-                    // gap: `8px`,
-                    rowGap: `2.3%`,
-                    columnGap: {
-                      sm: `3%`,
-                      ss: `4%`,
-                    },
-                    height: {
-                      sm: `685px`,
-                      ss: `auto`,
-                    },
-                    overflow: {
-                      sm: `auto`,
-                      ss: `none`,
-                    },
-                    borderRadius: `0px 0px 5px 5px`,
+                    alignItems: `center`,
+                    justifyContent: "center",
+                    gap: `8px`,
                   }}
-                  className={styles.customScroll}
                 >
-                  {nftLists
-                    .filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck)
-                    .map((item: any, idx: any) => (
-                      <Box
-                        key={idx}
-                        sx={{
-                          width: {
-                            md: `22%`,
-                            sm: `32%`,
-                            ss: `47%`,
-                          },
-                          transition: `0.15s`,
-                          my: {
-                            sm: 0,
-                            ss: `8px`,
-                          },
-                          border: `1px solid rgb(0,0,0,0)`,
-                          borderRadius: "7px",
-                          "&:hover": {
-                            borderColor: `#FFC000`,
-                          },
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            background: `#333333`,
-                            borderRadius: `5px 5px 0px 0px`,
-                            textAlign: `center`,
-                            fontSize: `12px`,
-                            color: `#FFFFFF`,
-                            textTransform: `capitalize`,
-                            padding: `12px 0px`,
-                          }}
-                        >
-                          {item.title}
-                        </Box>
-                        <Box
-                          sx={
-                            {
-                              // width: `246px`,
-                              // height: `246px`
-                            }
-                          }
-                        >
-                          <Box
-                            component={`img`}
-                            src={item.image}
-                            sx={{
-                              width: `100%`,
-                            }}
-                          />
-                        </Box>
+                  <CustomFilter nftLists={nftLists} menuList={menuList} setMenuList={setMenuList} setNftLists={setNftLists} />
+                  <CustomSort nftLists={nftLists} setNftLists={setNftLists} />
+                </Box>
+              </Box>
 
+              <Box
+                sx={{
+                  mt: {
+                    sm: 0,
+                    ss: 2,
+                  },
+                  padding: {
+                    sm: `20px`,
+                    ss: 0,
+                  },
+                  background: `#222222;`,
+                  position: `relative`,
+                }}
+              >
+                {!nftShowlist && (
+                  <Box
+                    sx={{
+                      minHeight: {
+                        sm: `685px`,
+                        ss: `52vh`,
+                      },
+                      borderRadius: `0px 0px 5px 5px`,
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        color: `#FFFFFF`,
+                        fontFamily: "Montserrat",
+                        fontWeight: 800,
+                        fontSize: `17px`,
+                        textTransform: `uppercase`,
+                      }}
+                    >
+                      there are no nfts to purchase{" "}
+                    </Typography>
+                  </Box>
+                )}
+                {nftShowlist && (
+                  <Box
+                    sx={{
+                      display: `flex`,
+                      flexWrap: `wrap`,
+                      // gap: `8px`,
+                      rowGap: `2.3%`,
+                      columnGap: {
+                        sm: `3%`,
+                        ss: `4%`,
+                      },
+                      height: {
+                        sm: `685px`,
+                        ss: `auto`,
+                      },
+                      overflow: {
+                        sm: `auto`,
+                        ss: `none`,
+                      },
+                      borderRadius: `0px 0px 5px 5px`,
+                    }}
+                    className={styles.customScroll}
+                  >
+                    {nftLists
+                      .filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck)
+                      .map((item: any, idx: any) => (
                         <Box
-                          onClick={() => {
-                            setOpen(true);
-                            setObject(item);
-                          }}
+                          key={idx}
                           sx={{
-                            background: `#333333`,
-                            borderRadius: `0px 0px 5px 5px`,
-                            textAlign: `center`,
-                            fontSize: `13px`,
-                            color: `#FFC000`,
-                            fontWeight: 700,
-                            textTransform: `uppercase`,
-                            cursor: `pointer`,
-                            padding: `12px 0px`,
-                            border: `1px solid #FFC000`,
+                            width: {
+                              md: `22%`,
+                              sm: `32%`,
+                              ss: `47%`,
+                            },
                             transition: `0.15s`,
+                            my: {
+                              sm: 0,
+                              ss: `8px`,
+                            },
+                            border: `1px solid rgb(0,0,0,0)`,
+                            borderRadius: "7px",
                             "&:hover": {
-                              color: `black`,
-                              background: `#FFC000`,
+                              borderColor: `#FFC000`,
                             },
                           }}
                         >
-                          purchase
+                          <Box
+                            sx={{
+                              background: `#333333`,
+                              borderRadius: `5px 5px 0px 0px`,
+                              textAlign: `center`,
+                              fontSize: `12px`,
+                              color: `#FFFFFF`,
+                              textTransform: `capitalize`,
+                              padding: `12px 0px`,
+                            }}
+                          >
+                            {item.title}
+                          </Box>
+                          <Box
+                            sx={
+                              {
+                                // width: `246px`,
+                                // height: `246px`
+                              }
+                            }
+                          >
+                            <Box
+                              component={`img`}
+                              src={item.image}
+                              sx={{
+                                width: `100%`,
+                              }}
+                            />
+                          </Box>
+
+                          <Box
+                            onClick={() => {
+                              setOpen(true);
+                              setObject(item);
+                            }}
+                            sx={{
+                              background: `#333333`,
+                              borderRadius: `0px 0px 5px 5px`,
+                              textAlign: `center`,
+                              fontSize: `13px`,
+                              color: `#FFC000`,
+                              fontWeight: 700,
+                              textTransform: `uppercase`,
+                              cursor: `pointer`,
+                              padding: `12px 0px`,
+                              border: `1px solid #FFC000`,
+                              transition: `0.15s`,
+                              "&:hover": {
+                                color: `black`,
+                                background: `#FFC000`,
+                              },
+                            }}
+                          >
+                            purchase
+                          </Box>
                         </Box>
-                      </Box>
-                    ))}
-                </Box>
-              )}
+                      ))}
+                  </Box>
+                )}
+              </Box>
             </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
+      <AdSection id={2} />
+    </>
   );
 };
 
