@@ -77,3 +77,12 @@ button:disabled{
   pointer-events: none;
   opacity: 0.5;
 }
+
+.admin_page_container{
+  background-color: #fff;
+  min-height: 70vh;
+}
+.admin_page_container,
+.admin_page_container *{
+  user-select: text;
+}

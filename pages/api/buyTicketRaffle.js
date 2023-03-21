@@ -1,5 +1,5 @@
 import prisma from "../../components/prisma";
-import spendPoints from "../../lib/spendPoints";
+import spendPoints from "../../libs/spendPoints";
 import { ethers } from "ethers";
 import { getCookie, deleteCookie } from "cookies-next";
 
@@ -7,18 +7,18 @@ export default async function handle(req, res) {
   if (req.method === "POST") {
     try {
       const { title, amount, wallet } = req.body.options;
-      let signedMessage = getCookie(wallet, { req, res });
-      const verified = ethers.utils
-        .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-        .toLocaleLowerCase();
+      // let signedMessage = getCookie(wallet, { req, res });
+      // const verified = ethers.utils
+      //   .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
+      //   .toLocaleLowerCase();
 
-      if (wallet !== verified) {
-        console.log("Wallets don't match on buyTicketRaffle.js");
-        console.log(wallet);
-        console.log(verified);
-        deleteCookie(wallet, { req, res });
-        return res.status(500).json("Error");
-      }
+      // if (wallet !== verified) {
+      //   console.log("Wallets don't match on buyTicketRaffle.js");
+      //   console.log(wallet);
+      //   console.log(verified);
+      //   deleteCookie(wallet, { req, res });
+      //   return res.status(500).json("Error");
+      // }
       const reply = await handleBuyTicketsForUser(wallet, amount, title);
       if (reply.status == "success") {
         return res.status(200).json({ response: "modified" });
@@ -46,7 +46,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
     where: { title },
   });
   try {
-    previousData = JSON.parse(previousValue.extra_details);
+    previousData = JSON.parse(previousValue.tickets_bought);
   } catch (error) {
     previousData = "";
   }
@@ -79,7 +79,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
     const modify = await prisma.marketplace.update({
       where: { title },
       data: {
-        extra_details: JSON.stringify(addExtraUser),
+        tickets_bought: JSON.stringify(addExtraUser),
       },
     });
     if (modify) {

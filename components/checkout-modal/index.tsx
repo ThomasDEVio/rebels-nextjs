@@ -5,33 +5,57 @@ import Link from "next/link";
 import Image from "next/image";
 import closeImg from "../../public/assets/images/close-btn.png";
 import styles from "./checkout.module.scss";
+import { useWallet } from "@noahsaso/cosmodal";
+import { Notify } from "notiflix/build/notiflix-notify-aio";
 
-async function buyRaffle(setPopup: Function) {
-  setPopup(true);
-}
-
-const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quantity }: any) => {
-  const [popup, setPopup] = useState(false);
-  const [userBalance, setUserBalance] = useState(0);
-
-  //must find out how much rbl user has
-  //must find out how many tickets user wants to buy and how much it costs
-  let wallet = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84";
-  fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/getUserBalance?wallet=" + wallet, {
-    method: "GET",
+async function buyRaffle(setPurchaseConfirmedPopup: Function, wallet: String, item: any, ticketAmount: number) {
+  let options = {
+    wallet,
+    amount: ticketAmount,
+    title: item.title,
+  };
+  fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/buyTicketRaffle", {
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
+    body: JSON.stringify({ options: options }),
   })
-    .then((res) => res.json())
+    .then((response) => response.json())
     .then((data) => {
       console.log(data);
-      setUserBalance(data);
-    })
-    .catch((err) => {
-      console.log(err);
+      if (data.response == "modified") {
+        setPurchaseConfirmedPopup(true);
+      } else {
+        Notify.warning(data.response);
+      }
     });
+}
 
+const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quantity }: any) => {
+  const [purchaseConfirmedPopup, setPurchaseConfirmedPopup] = useState(false);
+  const [userBalance, setUserBalance] = useState(0);
+
+  const { error, address } = useWallet();
+  if (error) console.log(error);
+  let wallet = address || "";
+  if (wallet.length > 0) {
+    //must find out how much rbl user has
+    //must find out how many tickets user wants to buy and how much it costs
+    fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/getUserBalance?wallet=" + wallet, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setUserBalance(data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
   let ticketCosts = quantity * object.price;
   let difference = userBalance - ticketCosts;
 
@@ -39,18 +63,26 @@ const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quanti
     <>
       {checkModalOpen ? (
         <div className={styles.check_container}>
-          {popup ? (
+          {purchaseConfirmedPopup ? (
             <div className={styles.check_container}>
               <div className={styles.popup_wrapper}>
-                <Image alt="Close" className={styles.popup_close} onClick={() => setPopup(false)} src={closeImg} width={14} height={14} />
+                <Image
+                  alt="Close"
+                  className={styles.popup_close}
+                  onClick={() => setPurchaseConfirmedPopup(false)}
+                  src={closeImg}
+                  width={14}
+                  height={14}
+                />
                 <Typography variant="h3">Purchase Confirmed</Typography>
                 <Link href="/marketplace">
                   <Button
                     className={styles.marketplace_btn}
                     onClick={() => {
-                      setPopup(false);
-                      setCheckModalOpen(false);
-                      setOpen(false);
+                      // setPurchaseConfirmedPopup(false);
+                      // setCheckModalOpen(false);
+                      // setOpen(false);
+                      window.location.reload();
                     }}
                   >
                     <Typography variant="h5">Back to Marketplace</Typography>
@@ -93,7 +125,11 @@ const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quanti
                     {difference < 0 ? <>Insufficient RBL</> : <>{difference} RBL</>}
                   </Typography>
                 </div>
-                <Button className={styles.pay_btn} onClick={() => buyRaffle(setPopup)} disabled={difference < 0 } >
+                <Button
+                  className={styles.pay_btn}
+                  onClick={() => buyRaffle(setPurchaseConfirmedPopup, wallet, object, quantity)}
+                  disabled={difference < 0}
+                >
                   <Typography variant="h6" sx={{ fontSize: "14px" }}>
                     PAY WITH MY RBL
                   </Typography>

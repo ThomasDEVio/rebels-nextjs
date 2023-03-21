@@ -139,7 +139,7 @@ export default function RaffleModal(props) {
               </Box>
               <Typography variant="h5" sx={{ fontWeight: "400" }}>
                 <Typography variant="h5">Description</Typography>
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy
+                Lourem Ipsum is simply dummy text of the printing and typesetting industry. Loruem Ipsum has been the industry&apos;s standard dummy
                 text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
               </Typography>
             </Box>

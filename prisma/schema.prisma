@@ -8,19 +8,20 @@ datasource db {
 }
 
 model marketplace {
-  id               Int    @id @default(autoincrement())
-  type             String @db.VarChar(20)
-  title            String @unique(map: "title") @db.VarChar(50)
-  description      String @db.VarChar(5000)
-  image            String @db.VarChar(500)
-  date             String @db.VarChar(50)
-  finish_time      String @db.VarChar(50)
-  price            Int    @db.MediumInt
-  ticket_cap       Int    @db.MediumInt
-  currency         String @db.VarChar(10)
-  winner           String @db.Text
-  multiple_winners Int?   @db.SmallInt
-  extra_details    String @db.LongText
+  id                   Int    @id @default(autoincrement())
+  type                 String @db.VarChar(20)
+  title                String @unique(map: "title") @db.VarChar(50)
+  description          String @db.VarChar(5000)
+  image                String @db.VarChar(500)
+  date                 String @db.VarChar(50)
+  finish_time          String @db.VarChar(50)
+  price                Int    @db.MediumInt
+  ticket_cap           Int    @db.MediumInt
+  currency             String @db.VarChar(10)
+  winner               String @db.Text
+  multiple_winners     Int?   @db.SmallInt
+  tickets_bought       String @db.LongText
+  extra_raffle_details Json?
 }
 
 model purchases {
@@ -32,7 +33,7 @@ model purchases {
   date                    String  @db.VarChar(50)
   price                   Int     @db.MediumInt
   currency                String  @db.VarChar(10)
-  owner                   String  @db.VarChar(50)
+  wallet                  String  @db.VarChar(50)
   purchases_extra_details String? @db.LongText
 }
 
@@ -63,4 +64,11 @@ model logs {
   log_message String   @db.VarChar(5000)
   log_data    Json?
   log_time    DateTime @default(now()) @db.Timestamp(0)
+}
+
+model burned {
+  id               Int      @id @default(autoincrement())
+  wallet           String   @unique(map: "wallet") @db.VarChar(50)
+  points_burned    Int
+  latest_burn_date DateTime @default(now()) @db.Timestamp(0)
 }

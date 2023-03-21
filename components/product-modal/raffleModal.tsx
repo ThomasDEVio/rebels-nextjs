@@ -24,7 +24,7 @@ export default function RaffleModal(props: any) {
     totalTicketsPurchased = 0;
 
   try {
-    totalPlayers = JSON.parse(object?.extra_details);
+    totalPlayers = JSON.parse(object?.tickets_bought);
     Object.keys(totalPlayers).forEach(function (key) {
       totalTicketsPurchased += totalPlayers[key].amount;
     });
@@ -124,7 +124,7 @@ export default function RaffleModal(props: any) {
             <img
               alt=""
               style={{ maxWidth: "466px", width: "100%", borderRadius: "5px 5px 0px 0px" }}
-              src={process.env.NEXT_PUBLIC_PREFIX + "/" + object.image}
+              src={process.env.NEXT_PUBLIC_PREFIX + "/assets/marketplace" + object.image}
             />
             {/* <DescriptionForRaffle object={object} /> */}
             <div className={styles.hideOnMobile}>

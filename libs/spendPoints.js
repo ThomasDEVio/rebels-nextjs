@@ -1,53 +1,123 @@
 import prisma from "../components/prisma";
-import sleep from "./sleep";
+import burnPointsForWallet from "./burnPointsForWallet";
 
-export default async function spendPointsForUser(wallet, pointsToSpend) {
-  let totalPointsUserHasOnNfts = 0;
-  //   console.log(wallet);
-  //   console.log(pointsToSpend);
+export default async function spendPointsForWallet(wallet, pointsToSpend) {
+  let totalPointsWalletHasOnNfts = 0;
 
-  const userInfo = await prisma.users.findUnique({
+  const allNFTsOwnedByWallet = await prisma.nfts.findMany({
     where: { wallet },
   });
-  if (!userInfo) return "User not found!";
-  let usersPointsPreSpend = userInfo?.current_balance;
+  if (!allNFTsOwnedByWallet) return { response: "wallet not found" };
 
-  if (usersPointsPreSpend < pointsToSpend) {
-    console.log("user doesnt have enough points");
-    return false;
+  // add all the points_balace of the nfts owned by the wallet
+  for (let i = 0; i < allNFTsOwnedByWallet.length; i++) {
+    totalPointsWalletHasOnNfts += allNFTsOwnedByWallet[i].points_balance;
   }
+  const walletPointsPreSpend = totalPointsWalletHasOnNfts; //also use in case of error, to refund to
 
-  const hellcats = await prisma.hellcats.findMany({
-    where: { owner: wallet },
-    orderBy: { points_balance: "desc" },
-  });
-  const hellhounds = await prisma.hellhounds.findMany({
-    where: { owner: wallet },
-    orderBy: { points_balance: "desc" },
-  });
-  const userNfts = hellcats.concat(hellhounds).sort((a, b) => b.points_balance - a.points_balance);
-
-  Object.keys(userNfts).forEach(async (key) => {
-    // console.log(userNfts[key]?.points_balance);
-    totalPointsUserHasOnNfts += userNfts[key]?.points_balance;
-  });
-  console.log(totalPointsUserHasOnNfts);
-
-  if (totalPointsUserHasOnNfts < pointsToSpend) {
-    console.log("user doesnt have enough points");
-    return false;
+  if (walletPointsPreSpend < pointsToSpend) {
+    return { response: "wallet doesnt have enough points" };
   }
+  // const sortedNFTsOwnedByWallet = allNFTsOwnedByWallet.sort((a, b) => b.points_balance - a.points_balance);
+  //soft nfts based on highest points_balance first
+  const sortedNFTsOwnedByWallet = allNFTsOwnedByWallet.sort((a, b) => {
+    if (a.points_balance > b.points_balance) return -1;
+    if (a.points_balance < b.points_balance) return 1;
+    return 0;
+  });
+  const sortedNFTsOwnedByWalletBackup = sortedNFTsOwnedByWallet; //just in case of error
+  // console.log(sortedNFTsOwnedByWallet)
+  try {
+    if (totalPointsWalletHasOnNfts < pointsToSpend) {
+      console.log(
+        "wallet doesnt have enough points on nfts, NOT NORMAL REFUND!?!",
+        wallet,
+        " wants to spend " + pointsToSpend + " but only has " + totalPointsWalletHasOnNfts + " on nfts"
+      );
+      return false;
+    } else {
+      let pointsLeftToSpend = pointsToSpend;
+      let loop_counter = 0;
+      sortedNFTsOwnedByWallet[loop_counter].points_to_burn = 0;
 
-  console.log("User has enough points & will be spending them now");
-  return userNfts;
+      while (pointsLeftToSpend > 0) {
+        if (!sortedNFTsOwnedByWallet[loop_counter]) loop_counter = 0;
+        if (sortedNFTsOwnedByWallet[loop_counter]?.points_balance === 0) loop_counter = 0;
+        sortedNFTsOwnedByWallet[loop_counter].points_balance -= 1;
+        sortedNFTsOwnedByWallet[loop_counter].points_to_burn += 1;
+        // console.log(`decrement item ${sortedNFTsOwnedByWallet[loop_counter]?.name} by 1`);
+
+        pointsLeftToSpend--;
+        loop_counter++;
+      }
+
+      Object.keys(sortedNFTsOwnedByWallet).forEach(async (key) => {
+        let pointsBurnedForNFT = sortedNFTsOwnedByWallet[key].points_to_burn;
+        let wallet = sortedNFTsOwnedByWallet[key].wallet;
+        if(pointsBurnedForNFT > 0){
+         burnPointsForWallet(wallet, pointsBurnedForNFT, `spending ${pointsBurnedForNFT} points`, sortedNFTsOwnedByWallet[key].collection, sortedNFTsOwnedByWallet[key].token_id); 
+        }
+
+        const updateNft = await prisma.nfts.update({
+          where: { id: sortedNFTsOwnedByWallet[key].id },
+          data: {
+            points_balance: sortedNFTsOwnedByWallet[key].points_balance,
+          },
+        });
+        if (!updateNft) {
+          await prisma.logs.create({
+            data: {
+              log_type: "error",
+              log_message: `Error updating nft ${sortedNFTsOwnedByWallet[key].name} for wallet ${wallet} inside spendPoints`,
+              log_data: JSON.stringify(sortedNFTsOwnedByWalletBackup),
+            },
+          });
+          console.log(`Error updating nft ${sortedNFTsOwnedByWallet[key].name} for wallet ${wallet} inside spendPoints`);
+          revertPointsForNfts(sortedNFTsOwnedByWalletBackup, wallet);
+          return { response: `Error updating nft ${sortedNFTsOwnedByWallet[key].name} for wallet ${wallet} inside spendPoints` };
+        }
+      });
+      return { response: "success" };
+    }
+  } catch (error) {
+    console.log("FATAL ERROR IN spendPointsForWallet, REVERTING POINTS BACK TO WALLET", error);
+    await prisma.logs.create({
+      data: {
+        log_type: "error",
+        log_message: "FATAL ERROR IN spendPointsForWallet, REVERTING POINTS BACK TO WALLET",
+      },
+    });
+    revertPointsForNfts(sortedNFTsOwnedByWalletBackup, wallet);
+  }
 }
 
-//find all users nfts, sort by points, find total nr of points
-//make an array of all nfts, id/title/points/which_collection ordered by points
-//check if all the nfts have enough points to spend, add them all
-//check if user balance has enough points to spend
-
-//substract 1 point from each nft until we have 0 points to spend INSIDE THE ARRAY, after we know how many points each of his NFTs should have THEN we update the database
-// foreach pointToSpend, subtract 1 point from each nft, one after the other, jump over NFTs with 0 points
-//after all points spent, update user balance
-//on error, revert all changes, take snapshot of users nfts and balance before and after
+async function revertPointsForNfts(sortedNFTsOwnedByWalletBackup, wallet) {
+  console.log("reverting points for wallet " + wallet);
+  Object.keys(sortedNFTsOwnedByWalletBackup).forEach(async (key) => {
+    const updateNft = await prisma.nfts.update({
+      where: { id: sortedNFTsOwnedByWalletBackup[key].id },
+      data: {
+        points_balance: sortedNFTsOwnedByWalletBackup[key].points_balance,
+      },
+    });
+    if (!updateNft) {
+      await prisma.logs.create({
+        data: {
+          log_type: "error",
+          log_message: `Error updating nft ${sortedNFTsOwnedByWalletBackup[key].name} for wallet ${wallet} inside spendPoints`,
+          log_data: JSON.stringify(sortedNFTsOwnedByWalletBackup),
+        },
+      });
+      console.log(`Error updating nft ${sortedNFTsOwnedByWalletBackup[key].name} for wallet ${wallet} inside spendPoints`);
+      return { response: `Error updating nft ${sortedNFTsOwnedByWalletBackup[key].name} for wallet ${wallet} inside spendPoints` };
+    }
+  });
+  await prisma.logs.create({
+    data: {
+      log_type: "error",
+      log_message: `reverted points for NFTs owned by wallet ${wallet}`,
+      log_data: JSON.stringify(sortedNFTsOwnedByWalletBackup),
+    },
+  });
+  console.log(`reverted points for NFTs owned by wallet ${wallet}`);
+}

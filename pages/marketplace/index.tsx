@@ -37,7 +37,6 @@ const Marketplace = () => {
   }, []);
 
   useEffect(() => {
-    console.log(nftLists);
     if (nftLists.filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck).length) {
       setNftShowList(true);
     } else {
@@ -252,7 +251,7 @@ const Marketplace = () => {
                           >
                             <Box
                               component={`img`}
-                              src={item.image}
+                              src={`${process.env.NEXT_PUBLIC_PREFIX}/assets/marketplace${item.image}`}
                               sx={{
                                 width: `100%`,
                               }}
