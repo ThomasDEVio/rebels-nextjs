@@ -24,7 +24,7 @@ let classes = {
   modalCloseButton: "cosmodal_className",
   walletList: "cosmodal_className",
   wallet: "cosmodal_className",
-  walletImage: "cosmodal_className",
+  walletImage: "cosmodal_Modal_Image",
   walletInfo: "cosmodal_className",
   walletName: "cosmodal_className",
   walletDescription: "cosmodal_className",
@@ -34,7 +34,7 @@ let walletConnectMetadata = {
   name: "Rebels",
   description: "Rebels official website",
   url: "https://rebelsnft.net",
-  icons: "https://rebelsnft.net/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.915173f7.png&w=256&q=75"
+  icons: "https://rebelsnft.net/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.915173f7.png&w=256&q=75",
 };
 
 export function ClientOnly({ children, ...delegated }) {
@@ -44,6 +44,8 @@ export function ClientOnly({ children, ...delegated }) {
     if (typeof window !== "undefined") {
       if (window?.keplr) {
         setUseKeplrDesktop(true);
+      }else{
+        setUseKeplrDesktop(false);
       }
     }
 
@@ -53,12 +55,11 @@ export function ClientOnly({ children, ...delegated }) {
     return null;
   }
   return <div>{children}</div>;
-  //return <div {...delegated}>{children}</div>;
 }
 
 function MyApp({ Component, pageProps }) {
-  // const router = useRouter();
-  const [useKeplrDesktop, setUseKeplrDesktop] = useState(false);
+  // eslint-disable-next-line no-unused-vars
+  const [useKeplrDesktop, setUseKeplrDesktop] = useState(null);
   return (
     <ClientOnly setUseKeplrDesktop={setUseKeplrDesktop}>
       <Head>
@@ -69,9 +70,9 @@ function MyApp({ Component, pageProps }) {
         <link rel="icon" type="image/png" sizes="16x16" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon-16x16.png?v=1"} />
         <link rel="manifest" href={process.env.NEXT_PUBLIC_PREFIX + "/site.webmanifest?v=1"} />
         <link rel="mask-icon" href={process.env.NEXT_PUBLIC_PREFIX + "/safari-pinned-tab.svg?v=1"} color="#5bbad5" />
-        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"}/>
+        <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_PREFIX + "/favicon.ico?v=1"} />
         <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" ></meta>
+        <meta name="theme-color" content="#ffffff"></meta>
       </Head>
 
       <Script strategy="lazyOnload" src="https://plausible.thomasdev.io/js/plausible.js" />
@@ -79,20 +80,18 @@ function MyApp({ Component, pageProps }) {
       <WalletManagerProvider
         defaultChainId={ChainInfoID.Stargaze1}
         enabledWalletTypes={[WalletType.Keplr, WalletType.WalletConnectKeplr]}
-        preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
+        // preselectedWalletType={useKeplrDesktop ? WalletType.Keplr : WalletType.WalletConnectKeplr}
         classNames={classes}
         localStorageKey="keplr_wallet"
         walletConnectClientMeta={walletConnectMetadata}
         showEnablingModalOnAutoconnect={false}
       >
-        {/* <WalletContextProvider> */}
         <ThemeProvider theme={theme}>
           <Provider store={store}>
             <Header />
             <Component {...pageProps} />
           </Provider>
         </ThemeProvider>
-        {/* </WalletContextProvider> */}
       </WalletManagerProvider>
     </ClientOnly>
   );

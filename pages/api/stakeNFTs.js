@@ -1,6 +1,6 @@
 import prisma from "../../components/prisma";
-import { getCookie, deleteCookie } from "cookies-next";
-import { ethers } from "ethers";
+import { getCookie } from "cookies-next";
+import { verifyKeplr } from "../../libs/signVerifyKeplr";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -8,20 +8,15 @@ export default async function handle(req, res) {
   } else if (req.method === "POST") {
     try {
       let wallet = req.body.wallet.toLowerCase();
-
       let items = req.body.items;
-      // let signedMessage = getCookie(wallet, { req, res });
-      // const verified = ethers.utils
-      //   .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-      //   .toLocaleLowerCase();
-
-      // if (wallet !== verified) {
-      //   console.log("Wallets don't match on stakeNFTs.js");
-      //   console.log(wallet);
-      //   console.log(verified);
-      //   deleteCookie(wallet, { req, res });
-      //   return res.status(500).json("Error on stake");
-      // }
+      
+      var signatureFromCookie = getCookie("signature", { req, res });
+      if (!signatureFromCookie) return res.status(500).json("Error, signature empty.");
+      const signatureValid = await verifyKeplr(JSON.parse(atob(signatureFromCookie)), wallet);
+      if (!signatureValid) {
+        console.log("Wallets don't match on buyTicketRaffle.js");
+        return res.status(500).json("Error, signature mismatch. Please contact support on discord. Error #3");
+      }
 
       if (wallet.length == 44) {
         let data = await stakeNFTs(wallet, items);
@@ -55,7 +50,7 @@ export default async function handle(req, res) {
       let humanReadableDate = new Date();
       let update = await prisma.nfts.updateMany({
         where: { wallet, token_id, collection },
-        data: { staked: true, date_staked: new Date(), latest_change: humanReadableDate  },
+        data: { staked: true, date_staked: new Date(), latest_change: humanReadableDate },
       });
       if (update) {
         return "Staked";
@@ -72,14 +67,14 @@ export default async function handle(req, res) {
         let humanReadableDate = new Date();
         let finishedStaking = await prisma.nfts.updateMany({
           where: { wallet, staked: false },
-          data: { staked: true, date_staked: new Date(), latest_change: humanReadableDate  },
+          data: { staked: true, date_staked: new Date(), latest_change: humanReadableDate },
         });
 
         if (finishedStaking) {
           console.log("Staked all NFTs for wallet " + wallet);
-          
+
           let postStakedNFTS = await prisma.nfts.findMany({
-            where: { wallet},
+            where: { wallet },
           });
           return { status: "success", message: `staked_all`, data: postStakedNFTS };
         } else {

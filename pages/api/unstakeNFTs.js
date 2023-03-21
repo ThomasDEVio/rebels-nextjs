@@ -1,6 +1,6 @@
 import prisma from "../../components/prisma";
-import { getCookie, deleteCookie } from "cookies-next";
-import { ethers } from "ethers";
+import { getCookie } from "cookies-next";
+import { verifyKeplr } from "../../libs/signVerifyKeplr";
 
 export default async function handle(req, res) {
   if (req.method === "GET") {
@@ -9,18 +9,15 @@ export default async function handle(req, res) {
     try {
       let wallet = req.body.wallet.toLowerCase();
       let nft = req.body.nft;
-      //   let signedMessage = getCookie(wallet, { req, res });
-      //   const verified = ethers.utils
-      //     .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-      //     .toLocaleLowerCase();
 
-      //   if (wallet !== verified) {
-      //     console.log("Wallets don't match on unstakeNFTs.js");
-      //     console.log(wallet);
-      //     console.log(verified);
-      //     deleteCookie(wallet, { req, res });
-      //     return res.status(500).json("Error");
-      //   }
+      var signatureFromCookie = getCookie("signature", { req, res });
+      if (!signatureFromCookie) return res.status(500).json("Error, signature empty.");
+      const signatureValid = await verifyKeplr(JSON.parse(atob(signatureFromCookie)), wallet);
+      if (!signatureValid) {
+        console.log("Wallets don't match on buyTicketRaffle.js");
+        return res.status(500).json("Error, signature mismatch. Please contact support on discord. Error #3");
+      }
+
 
       if (wallet.length == 44) {
         let data = await unstakeNFTs(wallet, nft);

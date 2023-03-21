@@ -23,6 +23,9 @@ function RaffleForm() {
       price: event.target.price.value,
       ticket_cap: event.target.ticket_cap.value,
       winnersNumber: event.target.winnersNumber.value,
+      attributes: event.target.attributes.value,
+      discord: event.target.discord.value,
+      twitter: event.target.twitter.value,
     };
     console.log(raffleData);
     if (image === null) {
@@ -32,7 +35,7 @@ function RaffleForm() {
     const body = new FormData();
     body.append("file", image);
     body.append("raffleData", JSON.stringify(raffleData));
-    const response = await fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/file", {
+    const response = await fetch(process.env.NEXT_PUBLIC_PREFIX + "/api/createRaffle", {
       method: "POST",
       body,
     });
@@ -49,6 +52,16 @@ function RaffleForm() {
       }
     }
   };
+  const defaultAttributes = [
+    {
+      value: "Green",
+      trait_type: "Backgrounds",
+    },
+    {
+      value: "Violet",
+      trait_type: "Pants",
+    },
+  ];
   return (
     <form onSubmit={uploadToServer}>
       <label htmlFor="title">Unique Title</label>&nbsp;
@@ -76,9 +89,25 @@ function RaffleForm() {
       <input type="text" required id="winnersNumber" name="winnersNumber" placeholder="Winners number" defaultValue="1" />
       <br />
       <br />
-      <label htmlFor="metadata">Metadata</label>&nbsp;
+      <label htmlFor="attributes">Attributes example</label>&nbsp;
+      <p>Can check here to make sure it is valid <a href="https://jsonlint.com/">https://jsonlint.com/</a></p>
       <br />
-      <textarea type="text" style={{ width: "400px", height: "300px" }} id="metadata" name="metadata" placeholder="Metadata"></textarea>
+      <textarea
+        type="text"
+        style={{ width: "400px", height: "200px" }}
+        id="attributes"
+        name="attributes"
+        placeholder={"Please make sure it identical to below structure: \n"+JSON.stringify(defaultAttributes, null, 2)}
+      ></textarea>
+      <br />
+      <br />
+      <label htmlFor="discord">Discord</label>&nbsp;
+      <input type="text" required id="discord" name="discord" placeholder="discord link" />
+      <br />
+      <br />
+      <label htmlFor="twitter">Twitter</label>&nbsp;
+      <input type="text" required id="twitter" name="twitter" placeholder="twitter link" />
+      <br />
       <div>
         <div style={{ maxWidth: "300px", textAlign: "center", margin: "auto" }}>
           <img alt="" src={createObjectURL} style={{ maxWidth: "100%" }} />

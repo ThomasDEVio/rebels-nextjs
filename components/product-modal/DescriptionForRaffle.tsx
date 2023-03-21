@@ -9,19 +9,32 @@ import parse from "html-react-parser";
 
 export default function DescriptionForRaffle(props: any) {
   const { object } = props;
+  let extra_raffle_details = object.extra_raffle_details;
+  let socials: any = {};
+  try {
+    socials = JSON.parse(extra_raffle_details)?.socials;
+  }
+  catch (error) {
+    socials = {};
+  }
   return (
     <>
       <Typography variant="h5">Description</Typography>
-      <Typography variant="h5" sx={{ fontWeight: "400", lineHeight: "1.6rem", marginTop: "10px" }}>
+      <Typography variant="h5" sx={{ fontWeight: "400", lineHeight: "1.6rem", marginTop: "10px" }} className={styles.descriptionContainer}>
         {parse(object.description)}
+        <a href="https://dyno.gg/form/9b51c825">https://dyno.gg/form/9b51c825</a>
       </Typography>
       <div className={styles.socialsContainer}>
-        <Link href="https://twitter.com/Rebels__nft">
-          <Image alt="" src={twitter_b} width={30} height={24} />
-        </Link>
-        <Link href="https://discord.gg/DQDBGVx2FB">
-          <Image alt="" src={discord_b} width={30} height={23} />
-        </Link>
+        {typeof socials === "object" &&
+          Object.keys(socials).map((social: any, index: number) => {
+            if(socials[social].length < 1) return null;
+            return (
+              <Link href={socials[social]} key={index}>
+                {social === "discord" && <Image alt="" src={discord_b} width={30} height={24} />}
+                {social === "twitter" && <Image alt="" src={twitter_b} width={30} height={24} />}
+              </Link>
+            );
+          })}
       </div>
     </>
   );

@@ -7,13 +7,40 @@ import closeImg from "../../public/assets/images/close-btn.png";
 import styles from "./checkout.module.scss";
 import { useWallet } from "@noahsaso/cosmodal";
 import { Notify } from "notiflix/build/notiflix-notify-aio";
+import { setCookie, getCookie, deleteCookie } from "cookies-next";
+import { signKeplr, verifyKeplr } from "../../libs/signVerifyKeplr";
 
-async function buyRaffle(setPurchaseConfirmedPopup: Function, wallet: String, item: any, ticketAmount: number) {
+async function buyRaffle(setPurchaseConfirmedPopup: Function, wallet: String, item: any, ticketAmount: number, walletClient: any) {
+  var signatureFromCookie = getCookie("signature");
+  console.log("Cookie found");
+  if (signatureFromCookie == undefined) {
+    //request sign
+    const signatureFresh = await signKeplr(walletClient, wallet);
+    if (signatureFresh == undefined) return Notify.warning("Signature failed, please try again");
+    const base64Signature = btoa(JSON.stringify(signatureFresh));
+    setCookie("signature", base64Signature, { sameSite: "strict", secure: true });
+    await buyRaffle(setPurchaseConfirmedPopup, wallet, item, ticketAmount, walletClient);
+    return;
+  }
+  if (typeof signatureFromCookie == "string") {
+    //test if signature is valid
+    const signatureValid = await verifyKeplr(JSON.parse(atob(signatureFromCookie)), wallet );
+    if (!signatureValid) {
+      console.log("Signature invalid");
+      deleteCookie("signature");
+      await buyRaffle(setPurchaseConfirmedPopup, wallet, item, ticketAmount, walletClient);
+      return;
+    }
+  }
+
   let options = {
     wallet,
     amount: ticketAmount,
     title: item.title,
   };
+  //check if they gots the cookie if not request sign
+  //if they do have the cookie then just send the request
+
   fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/buyTicketRaffle", {
     method: "POST",
     headers: {
@@ -23,7 +50,6 @@ async function buyRaffle(setPurchaseConfirmedPopup: Function, wallet: String, it
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
       if (data.response == "modified") {
         setPurchaseConfirmedPopup(true);
       } else {
@@ -32,11 +58,12 @@ async function buyRaffle(setPurchaseConfirmedPopup: Function, wallet: String, it
     });
 }
 
+// eslint-disable-next-line no-unused-vars
 const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quantity }: any) => {
   const [purchaseConfirmedPopup, setPurchaseConfirmedPopup] = useState(false);
   const [userBalance, setUserBalance] = useState(0);
 
-  const { error, address } = useWallet();
+  const { error, address, walletClient } = useWallet();
   if (error) console.log(error);
   let wallet = address || "";
   if (wallet.length > 0) {
@@ -127,7 +154,7 @@ const CheckModal = ({ setCheckModalOpen, checkModalOpen, setOpen, object, quanti
                 </div>
                 <Button
                   className={styles.pay_btn}
-                  onClick={() => buyRaffle(setPurchaseConfirmedPopup, wallet, object, quantity)}
+                  onClick={() => buyRaffle(setPurchaseConfirmedPopup, wallet, object, quantity, walletClient)}
                   disabled={difference < 0}
                 >
                   <Typography variant="h6" sx={{ fontSize: "14px" }}>

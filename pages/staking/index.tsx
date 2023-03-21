@@ -10,12 +10,24 @@ import fetchAllNFTs from "../../libs/fetchAllNFTs";
 import stakeNFTs from "../../libs/stakeNFTsHelper";
 import unstakeNFTs from "../../libs/unstakeNFTsHelper";
 
+import { Notify } from "notiflix/build/notiflix-notify-aio";
+import { deleteCookie,setCookie } from "cookies-next";
+import { signKeplr } from "../../libs/signVerifyKeplr";
+
+async function errorOnAction(message: string, walletClient: any, wallet: string) {
+  Notify.warning(message);
+  deleteCookie("signature");
+  const signatureFresh = await signKeplr(walletClient, wallet);
+  if (signatureFresh == undefined) return Notify.warning("Signature failed, please try again");
+  const base64Signature = btoa(JSON.stringify(signatureFresh));
+  setCookie("signature", base64Signature, { sameSite: "strict", secure: true });
+}
 //disable eslint
 /* eslint-disable */
 
 const Staking = () => {
-  const { address } = useWallet();
-  let wallet = address;
+  const { error, address, walletClient } = useWallet();
+  let wallet = address || "";
 
   const [nftLists, setNftLists] = useState<any[]>([]);
   const [unstakedLists, setUnstakedLists] = useState<any[]>([]);
@@ -39,7 +51,7 @@ const Staking = () => {
       console.log("wallet changed");
     } else {
       //if wallet is not connected
-      setNftLists([]); 
+      setNftLists([]);
     }
   }, [wallet]);
 
@@ -91,7 +103,7 @@ const Staking = () => {
       });
       fetchAllNFTs(setNftLists, wallet, stakingResponse.data);
     } else {
-      console.log("handleStakeAll");
+      errorOnAction(stakingResponse, walletClient, wallet);
       console.log(stakingResponse.status);
       console.log(stakingResponse.message);
     }
@@ -104,7 +116,7 @@ const Staking = () => {
       if (unstakingResponse.status === "success") {
         fetchAllNFTs(setNftLists, wallet, unstakingResponse.data);
       } else {
-        console.log("handleUnstakeAll");
+        errorOnAction(unstakingResponse, walletClient, wallet);
         console.log(unstakingResponse.status);
         console.log(unstakingResponse.message);
       }
@@ -122,6 +134,7 @@ const Staking = () => {
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
+      errorOnAction(stakingResponse, walletClient, wallet);
       console.log("handleStaking");
       console.log(stakingResponse.status);
       console.log(stakingResponse.message);
@@ -140,6 +153,7 @@ const Staking = () => {
       });
       fetchAllNFTs(setNftLists, wallet);
     } else {
+      errorOnAction(unstakingResponse, walletClient, wallet);
       console.log("handleUnstake");
       console.log(unstakingResponse.status);
       console.log(unstakingResponse.message);

@@ -32,7 +32,7 @@ const post = async (req, res) => {
 const saveFile = async (file, title) => {
   const sanitizedTitle = sanitizeTitle(title);
   //create folder for raffle
-  const folderPath = join(process.env.marketplace_live_folder, sanitizedTitle).toLowerCase();
+  const folderPath = join(process.env.marketplace_live_folder, sanitizedTitle.toLowerCase());
   if (!fs.existsSync(folderPath)) {
     fs.mkdirSync(folderPath);
   }
@@ -61,6 +61,14 @@ export default function file(req, res) {
 }
 
 async function createRaffleFromFields(parsedFields) {
+  const extra_raffle_details = {
+    "socials": {
+        "discord": parsedFields.discord || "",
+        "twitter": parsedFields.twitter || "",
+    },
+    "attributes": parsedFields.attributes || "",
+}
+
   try {
     const unixTime = Math.round(new Date().getTime() / 1000);
     const sanitizedTitle = sanitizeTitle(parsedFields.title);
@@ -78,6 +86,7 @@ async function createRaffleFromFields(parsedFields) {
         winner: "",
         currency: "tmt",
         multiple_winners: parseInt(parsedFields.winnersNumber),
+        extra_raffle_details: JSON.stringify(extra_raffle_details)
       },
     });
     if (raffle) {

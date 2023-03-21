@@ -12,6 +12,49 @@ function sleep(ms) {
   });
 }
 
+async function burnPointsForWallet(wallet, pointsToBurn, reason, collection, token_id) {
+  if (reason?.length > 0) {
+    await prisma.logs.create({
+      data: {
+        log_type: "burn",
+        log_message: `burning ${pointsToBurn} points for ${wallet} because ${reason} from ${collection} ${token_id}`,
+        log_data: {
+          wallet: wallet,
+          pointsToBurn: pointsToBurn,
+          reason: reason,
+          collection: collection,
+          token_id: token_id,
+        },
+      },
+    });
+  } else {
+    console.log("no reason given for burning points");
+  }
+  let burned = await prisma.burned.findUnique({
+    where: {
+      wallet: wallet,
+    },
+  });
+  if (!burned) {
+    await prisma.burned.create({
+      data: {
+        wallet: wallet,
+        points_burned: pointsToBurn,
+      },
+    });
+    return true;
+  } else {
+    await prisma.burned.update({
+      where: {
+        wallet: wallet,
+      },
+      data: {
+        points_burned: burned.points_burned + pointsToBurn,
+      },
+    });
+    return true;
+  }
+}
 async function addPointsToNFTs() {
   var startTime = performance.now();
   const stakedNFTs = await prisma.nfts.findMany({
@@ -104,7 +147,6 @@ async function addPointsToNFTs() {
 }
 
 const startOwnersRefresh = async () => {
-
   await refreshOwnersOfAllNFTs("rebels");
   await refreshOwnersOfAllNFTs("onna");
 
@@ -164,19 +206,25 @@ async function refreshOwnersOfAllNFTs(which_collection) {
         continue;
       }
       if (update_nft) {
-        await prisma.logs.create({
-          data: {
-            log_type: "updateNFT",
-            log_message: `Updated NFT ${which_collection} ${token_id} from ${from} to ${result.owner}, points reset`,
-            log_data: {
-              collection: which_collection,
-              token_id: token_id,
-              from: from,
-              to: result.owner,
+        const points_lost = nft.points_balance;
+        const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
+        if (burnedPoints) {
+          console.log(`Updated NFT ${which_collection} ${token_id} from ${from} to ${result.owner}, points reset`);
+          await prisma.logs.create({
+            data: {
+              log_type: "updateNFT",
+              log_message: `Updated NFT ${which_collection} ${token_id} from ${from} to ${result.owner}, points reset`,
+              log_data: {
+                collection: which_collection,
+                token_id: token_id,
+                from: from,
+                to: result.owner,
+              },
             },
-          },
-        });
-        console.log(`Updated NFT ${which_collection} ${token_id} from ${from} to ${result.owner}`);
+          });
+        } else {
+          console.log(`Error: Failed to burn points for listing NFT ${nft.collection} ${nft.token_id}`);
+        }
       } else {
         await prisma.logs.create({
           data: {
@@ -190,7 +238,7 @@ async function refreshOwnersOfAllNFTs(which_collection) {
             },
           },
         });
-        console.log(`Failed to update NFT ${which_collection} ${token_id} from ${from} to ${result.owner}`);
+        console.log(`Error: Failed to update NFT ${which_collection} ${token_id} from ${from} to ${result.owner}`);
       }
     } else {
       // console.log('perhaps burned? ', token_id, which_collection)
@@ -220,7 +268,7 @@ async function refreshOwnersOfAllNFTs(which_collection) {
 
 async function getOwnerOfNFT(contractAddress, tokenID) {
   try {
-    await sleep(10)
+    await sleep(10);
     //make api call to our api/getOwnerOfNFT
     return await fetch(`${process.env.ABSOLUTE_URL}/api/getOwnerOfNFT?contractAddress=${contractAddress}&tokenID=${tokenID}`, {
       method: "GET",
@@ -238,7 +286,6 @@ async function getOwnerOfNFT(contractAddress, tokenID) {
     return false;
   }
 }
-
 
 async function midnightJob() {
   try {
@@ -266,7 +313,6 @@ cron.schedule("30 */2 * * *", async () => {
   startOwnersRefresh();
 });
 
-
 cron.schedule("0 0 * * *", async () => {
   console.log("running a task every midnight");
 
@@ -275,7 +321,6 @@ cron.schedule("0 0 * * *", async () => {
     console.log(error);
   });
 });
-
 
 console.log("rebelsCronNode.js for stargaze V2023 feb has started! --burning disabled ");
 

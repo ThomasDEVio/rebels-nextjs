@@ -34,48 +34,14 @@ export default function RaffleModal(props: any) {
   totalPlayersCount = Object.keys(totalPlayers).length;
   const my_tickets = totalPlayers?.[wallet]?.amount || 0;
 
-  const metadataObject = [
-    {
-      name: "Background",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Pants",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Back Weapons",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Skin",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Belt",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Shirt",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Front Weapons",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Glove",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Helmet",
-      text: "Legendary Cloak Burgundy",
-    },
-    {
-      name: "Armor",
-      text: "Legendary Cloak Burgundy",
-    },
-  ];
+  let attributes: any = {};
+
+  try {
+    const parsedExtraRaffleDetails = JSON.parse(object.extra_raffle_details);
+    attributes = JSON.parse(parsedExtraRaffleDetails.attributes) || [];
+  } catch (error) {
+    attributes = {};
+  }
 
   const modal_head_text = [
     {
@@ -126,7 +92,6 @@ export default function RaffleModal(props: any) {
               style={{ maxWidth: "466px", width: "100%", borderRadius: "5px 5px 0px 0px" }}
               src={process.env.NEXT_PUBLIC_PREFIX + "/assets/marketplace" + object.image}
             />
-            {/* <DescriptionForRaffle object={object} /> */}
             <div className={styles.hideOnMobile}>
               <DescriptionForRaffle object={object} />
             </div>
@@ -164,29 +129,33 @@ export default function RaffleModal(props: any) {
 
             <div className={styles.raffleRightsideDoubleContainer}>
               <div>
-                {object.winner ? 
-                <RaffleWon winner={object.winner} totalPlayers={totalPlayers} /> 
-                : 
-                <BuyButtonWithQuantity object={object} setOpen={setOpen}/>}
-                <div className={styles.hideOnDesktop+" "+styles.descriptionContainerForMobile}>
+                {object.winner ? (
+                  <RaffleWon winner={object.winner} totalPlayers={totalPlayers} />
+                ) : (
+                  <BuyButtonWithQuantity object={object} setOpen={setOpen} />
+                )}
+                <div className={styles.hideOnDesktop + " " + styles.descriptionContainerForMobile}>
                   <DescriptionForRaffle object={object} />
                 </div>
                 <Box className={styles.sub_block_wrapper}>
-                  {metadataObject.map((item, idx) => {
-                    return (
-                      <Box className={styles.block} key={idx}>
-                        <div>
-                          <Typography variant="h7" sx={{ fontSize: "15px", color: "#FFC000", whiteSpace: "nowrap" }}>
-                            {item.name}
-                          </Typography>
-                          <br />
-                          <Typography variant="h7" sx={{ fontSize: "14px" }}>
-                            {item.text}
-                          </Typography>
-                        </div>
-                      </Box>
-                    );
-                  })}
+                  {attributes &&
+                    Object.keys(attributes).map((item, idx) => {
+                      let trait_type = attributes[item].trait_type;
+                      let value = attributes[item].value;
+                      return (
+                        <Box className={styles.block} key={idx}>
+                          <div>
+                            <Typography variant="h7" sx={{ fontSize: "15px", color: "#FFC000", whiteSpace: "nowrap" }}>
+                              {trait_type}
+                            </Typography>
+                            <br />
+                            <Typography variant="h7" sx={{ fontSize: "14px" }}>
+                              {value}
+                            </Typography>
+                          </div>
+                        </Box>
+                      );
+                    })}
                 </Box>
               </div>
               <div>

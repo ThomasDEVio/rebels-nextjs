@@ -19,11 +19,11 @@ export default async function handle(req, res) {
 }
 
 async function verifyMessage(object) {
-    let signature = object.signature;
+    let signature = object.signature.signature;
     let address = object.address;
-    let key = object.pub_key;
+    let key = object.signature.pub_key.value;
 
-    var msg = "Signn";
+    var msg = process.env.NEXT_PUBLIC_SIGN_MESSAGE;
     const prefix = "stars"; // change prefix for other chains...
     
     const signatureBuffer = Buffer.from(signature, 'base64');

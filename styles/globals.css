@@ -86,3 +86,6 @@ button:disabled{
 .admin_page_container *{
   user-select: text;
 }
+.cosmodal_Modal_Image{
+  display: none;
+}

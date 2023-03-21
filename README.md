@@ -14,3 +14,11 @@ Rebels Website is built with NextJS, based on React.
 
 - raffle feature
 - rebels bug keeps old wallet, perhaps clear cookies on disconnect
+
+
+check for cookie with signature before sending buy raffle request, if not present or not matching current address request another!
+
+add all raffles
+control rebels ads from admin panel
+add support for the socials inside the NFT field and adminpanel support
+metadata for each nft/hide if not in database

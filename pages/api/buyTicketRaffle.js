@@ -1,24 +1,19 @@
 import prisma from "../../components/prisma";
 import spendPoints from "../../libs/spendPoints";
-import { ethers } from "ethers";
-import { getCookie, deleteCookie } from "cookies-next";
+import { verifyKeplr } from "../../libs/signVerifyKeplr";
+import { getCookie } from "cookies-next";
 
 export default async function handle(req, res) {
   if (req.method === "POST") {
     try {
       const { title, amount, wallet } = req.body.options;
-      // let signedMessage = getCookie(wallet, { req, res });
-      // const verified = ethers.utils
-      //   .verifyMessage(process.env.NEXT_PUBLIC_SIGN_MESSAGE, signedMessage)
-      //   .toLocaleLowerCase();
-
-      // if (wallet !== verified) {
-      //   console.log("Wallets don't match on buyTicketRaffle.js");
-      //   console.log(wallet);
-      //   console.log(verified);
-      //   deleteCookie(wallet, { req, res });
-      //   return res.status(500).json("Error");
-      // }
+      var signatureFromCookie = getCookie("signature", { req, res });
+      const signatureValid = await verifyKeplr(JSON.parse(atob(signatureFromCookie)), wallet);
+      if (!signatureValid) {
+        console.log("Wallets don't match on buyTicketRaffle.js");
+        return res.status(500).json("Error, signature mismatch. Please contact support on discord. Error #3");
+      }
+      
       const reply = await handleBuyTicketsForUser(wallet, amount, title);
       if (reply.status == "success") {
         return res.status(200).json({ response: "modified" });
@@ -33,7 +28,7 @@ export default async function handle(req, res) {
       return res.status(200).json({ response: "Error, please contact support on discord. Error #2" });
     }
   } else if (req.method === "GET") {
-    let reply = 'Not allowed';
+    let reply = "Not allowed";
     res.status(201).send(reply);
   }
 }
@@ -68,7 +63,7 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
   let spendPointsResponse = await spendPoints(wallet, pointsToSpend);
 
   if (spendPointsResponse.response === "success") {
-    console.log("decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
+    console.log("decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket " + title);
     let addExtraUser = {
       ...previousData,
       [wallet]: {
@@ -97,7 +92,12 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
       });
     } else {
       console.log("FATAL ERROR -- Burned points for user but failed to update raffle ticket count!");
-      console.log("ERROR REVERT THIS: decremented user balance from: ", wallet, " by: ", amount * previousValue.price + " for buying raffle ticket "+title);
+      console.log(
+        "ERROR REVERT THIS: decremented user balance from: ",
+        wallet,
+        " by: ",
+        amount * previousValue.price + " for buying raffle ticket " + title
+      );
       console.log("Not adding to purchases table!");
     }
     var endTime = performance.now();

@@ -8,20 +8,20 @@ datasource db {
 }
 
 model marketplace {
-  id                   Int    @id @default(autoincrement())
-  type                 String @db.VarChar(20)
-  title                String @unique(map: "title") @db.VarChar(50)
-  description          String @db.VarChar(5000)
-  image                String @db.VarChar(500)
-  date                 String @db.VarChar(50)
-  finish_time          String @db.VarChar(50)
-  price                Int    @db.MediumInt
-  ticket_cap           Int    @db.MediumInt
-  currency             String @db.VarChar(10)
-  winner               String @db.Text
-  multiple_winners     Int?   @db.SmallInt
-  tickets_bought       String @db.LongText
-  extra_raffle_details Json?
+  id                   Int     @id @default(autoincrement())
+  type                 String  @db.VarChar(20)
+  title                String  @unique(map: "title") @db.VarChar(50)
+  description          String  @db.VarChar(5000)
+  image                String  @db.VarChar(500)
+  date                 String  @db.VarChar(50)
+  finish_time          String  @db.VarChar(50)
+  price                Int     @db.MediumInt
+  ticket_cap           Int     @db.MediumInt
+  currency             String  @db.VarChar(10)
+  winner               String  @db.Text
+  multiple_winners     Int?    @db.SmallInt
+  tickets_bought       String  @db.LongText
+  extra_raffle_details String? @db.LongText
 }
 
 model purchases {

@@ -3,7 +3,7 @@ import { Bech32Address } from "@keplr-wallet/cosmos";
 const buffer_1 = require("buffer/");
 const crypto_1 = require("@keplr-wallet/crypto");
 
-function checkAndValidateADR36AminoSignDoc(signDoc, bech32PrefixAccAddr) {
+function checkAndValidateADR36AminoSignDoc(signDoc, bech32PrefixAccAddr, signer) {
   const hasOnlyMsgSignData = (() => {
     if (signDoc && signDoc.msgs && Array.isArray(signDoc.msgs)) {
       return true;
@@ -28,21 +28,16 @@ function checkAndValidateADR36AminoSignDoc(signDoc, bech32PrefixAccAddr) {
     throw new Error('Gas should be "0" for ADR-36 signing');
   }
 
-  const signer = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84";
   if (!signer) {
     throw new Error("Empty signer in the ADR-36 msg");
   }
-   Bech32Address.validate(signer, bech32PrefixAccAddr);
+  Bech32Address.validate(signer, bech32PrefixAccAddr);
 
   return true;
 }
 exports.checkAndValidateADR36AminoSignDoc = checkAndValidateADR36AminoSignDoc;
-function makeADR36AminoSignDoc(signer, data) {
-  if (typeof data === "string") {
-    data = buffer_1.Buffer.from(data).toString("base64");
-  } else {
-    data = buffer_1.Buffer.from(data).toString("base64");
-  }
+function makeADR36AminoSignDoc(data) {
+
   return {
     chain_id: "stargaze-1",
     account_number: "0",
@@ -51,29 +46,32 @@ function makeADR36AminoSignDoc(signer, data) {
       gas: "0",
       amount: [{ denom: "ustars", amount: "0" }],
     },
-    msgs: [process.env.NEXT_PUBLIC_SIGN_MESSAGE],
+    msgs: [data],
     memo: "",
   };
 }
 exports.makeADR36AminoSignDoc = makeADR36AminoSignDoc;
-function verifyADR36AminoSignDoc(bech32PrefixAccAddr, signDoc, pubKey, signature) {
-  if (!checkAndValidateADR36AminoSignDoc(signDoc, bech32PrefixAccAddr)) {
-    throw new Error("Invalid sign doc for ADR-36");
+function verifyADR36AminoSignDoc(bech32PrefixAccAddr, signDoc, pubKey, signature, signer) {
+  try {
+    if (!checkAndValidateADR36AminoSignDoc(signDoc, bech32PrefixAccAddr, signer)) {
+      throw new Error("Invalid sign doc for ADR-36");
+    }
+    const cryptoPubKey = new crypto_1.PubKeySecp256k1(pubKey);
+    const expectedSigner = new Bech32Address(cryptoPubKey.getAddress()).toBech32(bech32PrefixAccAddr);
+    if (expectedSigner !== signer) {
+      throw new Error("Unmatched signer");
+    }
+    const msg = serializeSignDoc(signDoc);
+    return cryptoPubKey.verify(msg, signature);
+  } catch (error) {
+    console.log(error);
+    return false;
   }
-  const cryptoPubKey = new crypto_1.PubKeySecp256k1(pubKey);
-  const expectedSigner = new Bech32Address(cryptoPubKey.getAddress()).toBech32(bech32PrefixAccAddr);
-//   const signer = signDoc.msgs[0].value.signer;
-const signer = "stars1r37j8sw90w48as3tvqket6swetkrch36cvkq84"
-  if (expectedSigner !== signer) {
-    throw new Error("Unmatched signer");
-  }
-  const msg = serializeSignDoc(signDoc);
-  return cryptoPubKey.verify(msg, signature);
 }
 exports.verifyADR36AminoSignDoc = verifyADR36AminoSignDoc;
 
 export function verifyADR36Amino(bech32PrefixAccAddr, signer, data, pubKey, signature) {
-  const signDoc = makeADR36AminoSignDoc(signer, data);
-  return verifyADR36AminoSignDoc(bech32PrefixAccAddr, signDoc, pubKey, signature);
+  const signDoc = makeADR36AminoSignDoc(data);
+  return verifyADR36AminoSignDoc(bech32PrefixAccAddr, signDoc, pubKey, signature, signer);
 }
 //# sourceMappingURL=amino.js.map
