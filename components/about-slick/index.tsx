@@ -1,22 +1,7 @@
-import { useState, useEffect } from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
 const SlickComponent = ({ children }: any) => {
-  const [isDesktop, setDesktop] = useState(false);
-
-  const handleDesktop = () => {
-    if (window.innerWidth > 1024) {
-      setDesktop(true);
-      isDesktop;
-    } else {
-      setDesktop(false);
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener("resize", handleDesktop);
-  });
 
   return (
     <Carousel

@@ -50,6 +50,7 @@ async function burnPointsForWallet(wallet, pointsToBurn, reason, collection, tok
       },
       data: {
         points_burned: burned.points_burned + pointsToBurn,
+        latest_burn_date: new Date(),
       },
     });
     return true;

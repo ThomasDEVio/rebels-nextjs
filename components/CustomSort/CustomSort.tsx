@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Box, Typography } from '@mui/material'
+import sort from '../../public/assets/images/sort.png'
+import Image from 'next/image'
 
 const CustomSort = (props: any) => {
   const {
@@ -37,12 +39,7 @@ const CustomSort = (props: any) => {
         gap: `4px`,
         cursor: `pointer`
       }} >
-      <Box
-        component={`img`}
-        src={`assets/images/sort.png`}
-        width={16}
-        height={15}
-      />
+      <Image width={16} height={15} src={sort} alt="Sort"/>
       <Typography sx={{
         fontFamily: 'Montserrat',
         fontWeight: 400,

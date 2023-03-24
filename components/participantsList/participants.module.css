@@ -6,6 +6,7 @@
   min-width: 200px;
   background-color: #333;
   overflow: hidden;
+  min-height: 390px;
 }
 .BidHistoryList {
   max-height: 430px;

@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { Typography } from "@mui/material";
 import Image from "next/image";
 import { cardText, SlickComponent, SlickMobileComponent } from "../../components";
@@ -82,9 +81,9 @@ const About = () => {
                     </div>
 
                     {item.twitterLink && (
-                      <Link href={item.twitterLink}>
+                      <a target="_blank" href={item.twitterLink} rel="noopener noreferrer">
                         <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
-                      </Link>
+                      </a>
                     )}
                   </div>
                 );
@@ -110,9 +109,9 @@ const About = () => {
                     </div>
 
                     {item.twitterLink && (
-                      <Link href={item.twitterLink}>
+                      <a target="_blank" href={item.twitterLink} rel="noopener noreferrer">
                         <Image className={styles.social_item} src={twitter} alt="Twitter" width={24} height={20} />
-                      </Link>
+                      </a>
                     )}
                   </div>
                 );

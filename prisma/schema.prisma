@@ -72,3 +72,13 @@ model burned {
   points_burned    Int
   latest_burn_date DateTime @default(now()) @db.Timestamp(0)
 }
+
+model ads {
+  id               Int     @id @default(autoincrement())
+  type             String  @db.VarChar(20)
+  title            String  @unique(map: "title") @db.VarChar(50)
+  description      String  @db.VarChar(5000)
+  image            String  @db.VarChar(500)
+  currency         String  @db.VarChar(10)
+  extra_ad_details String? @db.LongText
+}

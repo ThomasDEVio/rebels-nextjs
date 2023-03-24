@@ -20,6 +20,8 @@
     border-radius: 5px;
     padding: 0px;
     margin: 100px 20px 0px;
+    max-height: 90vh;
+    overflow: auto;
 
     &::-webkit-scrollbar {
       width: 3px;
@@ -316,10 +318,11 @@
   .raffleRightsideDoubleContainer {
     display: flex;
     justify-content: space-between;
-    align-items: top;
+    align-items: flex-start;
   }
   .raffleRightsideDoubleContainer > div:first-of-type {
     padding-right: 25px;
+    min-width: 482px;
   }
 
   .raffleContainer .left_block img {

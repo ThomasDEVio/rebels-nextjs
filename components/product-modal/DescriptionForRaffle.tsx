@@ -1,6 +1,5 @@
 import "./product.module.scss";
 import { Typography } from "@mui/material";
-import Link from "next/link";
 import Image from "next/image";
 import twitter_b from "../../public/assets/images/twitter-b.png";
 import discord_b from "../../public/assets/images/discord-b.png";
@@ -13,8 +12,7 @@ export default function DescriptionForRaffle(props: any) {
   let socials: any = {};
   try {
     socials = JSON.parse(extra_raffle_details)?.socials;
-  }
-  catch (error) {
+  } catch (error) {
     socials = {};
   }
   return (
@@ -22,17 +20,17 @@ export default function DescriptionForRaffle(props: any) {
       <Typography variant="h5">Description</Typography>
       <Typography variant="h5" sx={{ fontWeight: "400", lineHeight: "1.6rem", marginTop: "10px" }} className={styles.descriptionContainer}>
         {parse(object.description)}
-        <a href="https://dyno.gg/form/9b51c825">https://dyno.gg/form/9b51c825</a>
+        {/* <a href="https://dyno.gg/form/9b51c825">https://dyno.gg/form/9b51c825</a> */}
       </Typography>
       <div className={styles.socialsContainer}>
         {typeof socials === "object" &&
           Object.keys(socials).map((social: any, index: number) => {
-            if(socials[social].length < 1) return null;
+            if (socials[social].length < 1) return null;
             return (
-              <Link href={socials[social]} key={index}>
+              <a target="_blank" href={socials[social]} key={index} rel="noopener noreferrer">
                 {social === "discord" && <Image alt="" src={discord_b} width={30} height={24} />}
                 {social === "twitter" && <Image alt="" src={twitter_b} width={30} height={24} />}
-              </Link>
+              </a>
             );
           })}
       </div>

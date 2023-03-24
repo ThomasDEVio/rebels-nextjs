@@ -14,7 +14,7 @@ export default async function handle(req, res) {
       if (!signatureFromCookie) return res.status(500).json("Error, signature empty.");
       const signatureValid = await verifyKeplr(JSON.parse(atob(signatureFromCookie)), wallet);
       if (!signatureValid) {
-        console.log("Wallets don't match on buyTicketRaffle.js");
+        console.log("Wallets don't match on stakeNFTs.js");
         return res.status(500).json("Error, signature mismatch. Please contact support on discord. Error #3");
       }
 

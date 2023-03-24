@@ -55,7 +55,7 @@ export default async function spendPointsForWallet(wallet, pointsToSpend) {
         let pointsBurnedForNFT = sortedNFTsOwnedByWallet[key].points_to_burn;
         let wallet = sortedNFTsOwnedByWallet[key].wallet;
         if(pointsBurnedForNFT > 0){
-         burnPointsForWallet(wallet, pointsBurnedForNFT, `spending ${pointsBurnedForNFT} points`, sortedNFTsOwnedByWallet[key].collection, sortedNFTsOwnedByWallet[key].token_id); 
+         burnPointsForWallet(wallet, pointsToSpend, `spending ${pointsToSpend} points`, sortedNFTsOwnedByWallet[key].collection, sortedNFTsOwnedByWallet[key].token_id); 
         }
 
         const updateNft = await prisma.nfts.update({

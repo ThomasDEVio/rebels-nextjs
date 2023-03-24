@@ -27,7 +27,6 @@ function RaffleForm() {
       discord: event.target.discord.value,
       twitter: event.target.twitter.value,
     };
-    console.log(raffleData);
     if (image === null) {
       alert("Please select an image");
       return;
@@ -54,12 +53,16 @@ function RaffleForm() {
   };
   const defaultAttributes = [
     {
-      value: "Green",
-      trait_type: "Backgrounds",
+      "trait_type": "Backweapon",
+      "value": "Hammer"
     },
     {
-      value: "Violet",
-      trait_type: "Pants",
+      "trait_type": "Weapon",
+      "value": "Spear"
+    },
+    {
+      "trait_type": "Fur",
+      "value": "White Fur"
     },
   ];
   return (
@@ -82,7 +85,7 @@ function RaffleForm() {
       <br />
       <br />
       <label htmlFor="ticket_cap">Tickets cap</label>&nbsp;
-      <input type="text" required id="ticket_cap" name="ticket_cap" placeholder="Max tickets cap" defaultValue="1000" />
+      <input type="text" id="ticket_cap" name="ticket_cap" placeholder="Max tickets cap" defaultValue="1000" />
       <br />
       <br />
       <label htmlFor="winnersNumber">Number of winners</label>&nbsp;
@@ -102,11 +105,11 @@ function RaffleForm() {
       <br />
       <br />
       <label htmlFor="discord">Discord</label>&nbsp;
-      <input type="text" required id="discord" name="discord" placeholder="discord link" />
+      <input type="text" id="discord" name="discord" placeholder="discord link" />
       <br />
       <br />
       <label htmlFor="twitter">Twitter</label>&nbsp;
-      <input type="text" required id="twitter" name="twitter" placeholder="twitter link" />
+      <input type="text" id="twitter" name="twitter" placeholder="twitter link" />
       <br />
       <div>
         <div style={{ maxWidth: "300px", textAlign: "center", margin: "auto" }}>

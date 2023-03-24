@@ -57,16 +57,14 @@ const Header = () => {
             </Link>
           </div>
           <div className={styles.desktopSocialsContainer}>
-            <Link href="https://twitter.com/Rebels__nft">
+            <a target="_blank" href="https://twitter.com/Rebels__nft" rel="noopener noreferrer">
               <Image alt="" src={twitter_b} width={20} height={16} />
-            </Link>
-            <Link href="https://discord.gg/DQDBGVx2FB">
+            </a>
+            <a target="_blank" href="https://discord.gg/DQDBGVx2FB" rel="noopener noreferrer">
               <Image alt="" src={discord_b} width={21} height={16} />
-            </Link>
+            </a>
           </div>
-          <div>
-            {!flag && <ConnectButton />}
-          </div>
+          <div>{!flag && <ConnectButton />}</div>
         </div>
       </div>
       <Box ref={hideMenu} className={styles.hide_items}>

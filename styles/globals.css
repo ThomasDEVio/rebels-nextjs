@@ -89,3 +89,25 @@ button:disabled{
 .cosmodal_Modal_Image{
   display: none;
 }
+.admin_page_header{
+  background-color: #fff;
+}
+.admin_page_header a{
+  border: 1px solid #000;
+  display: block;
+  padding: 10px;
+}
+.addSliderItem{
+  min-height: 200px;
+  height: max-content;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 768px){
+  .addSliderItem{
+    padding-bottom: 0px;
+  }
+  .adsSliderContainer + .react-multi-carousel-dot-list {
+    display: none;
+  }
+}

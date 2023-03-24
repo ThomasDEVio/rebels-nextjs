@@ -22,33 +22,33 @@ export async function getServerSideProps() {
 
   let allUsersWithData = [];
   for (let i = 0; i < allUsers.length; i++) {
-    //for each user, get their tmt earned, TMT spent and TMT balance
+    //for each user, get their tmt earned, RBL spent and RBL balance
     let user_data = await getPersonalDataForWallet(allUsers[i].wallet);
     allUsersWithData.push(user_data.userData);
   }
 
-  let averageTMT = allNftsBalance._sum.points_balance / allUsers.length;
+  let averageRBL = allNftsBalance._sum.points_balance / allUsers.length;
 
   let allNFTs = await prisma.nfts.findMany();
   return {
-    props: { allUsers: JSON.stringify(allUsersWithData), averageTMT: parseInt(averageTMT), allNFTs: JSON.stringify(allNFTs) },
+    props: { allUsers: JSON.stringify(allUsersWithData), averageRBL: parseInt(averageRBL), allNFTs: JSON.stringify(allNFTs) },
     // props:{}
   };
 }
 
 function ConnectedAdmin(props) {
-  const { allUsers, averageTMT, allNFTs } = props.props;
+  const { allUsers, averageRBL, allNFTs } = props.props;
 
   return (
     <div style={{ textAlign: "center" }}>
       <h1 style={{ textAlign: "center", marginTop: "100px" }}>Admin page</h1>
       <p className="text-center">Please do not modify points around 00:00 UTC!</p>
       <br />
-      <Link style={{border:"1px solid #000", padding:"5px"}} href="/admin_protected/admin">Back to admin main</Link>
+      <Link style={{border:"1px solid #000", padding:"5px"}} href="/admin_panel/admin">Back to admin main</Link>
       <br/>
       <div style={{ display: "inline-block", margin: "15px" }}>
-        <tr>Average TMT balance: {averageTMT}</tr>
-        {/* <tr>Median TMT balance: {medianTMT}</tr> */}
+        <tr>Average RBL balance: {averageRBL}</tr>
+        {/* <tr>Median RBL balance: {medianRBL}</tr> */}
       </div>
 
       <h1>All Users</h1>
@@ -74,15 +74,15 @@ function Users(props) {
   let stringTableHTML = "<table className='adminTable'>";
   stringTableHTML =
     stringTableHTML +
-    "<tr><th>Wallet</th><th>&nbsp;TMT earned daily&nbsp;</th><th>&nbsp;&nbsp;TMT Spent&nbsp;&nbsp;</th><th>&nbsp;Current balance&nbsp;</th><th>&nbsp;Special points&nbsp;</th></tr>";
+    "<tr><th>Wallet</th><th>&nbsp;RBL earned daily&nbsp;</th><th>&nbsp;&nbsp;RBL Spent&nbsp;&nbsp;</th><th>&nbsp;Current balance&nbsp;</th><th>&nbsp;Special points&nbsp;</th></tr>";
 
   arrayFromTable.forEach((user) => {
     stringTableHTML = stringTableHTML + "<tr>";
     stringTableHTML = stringTableHTML + "<td>" + user.wallet + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.TMTEarnedDaily + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.totalTMTBurned + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.TMTbalance + "</td>";
-    stringTableHTML = stringTableHTML + "<td>" + user.SpecialTMTBalance + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.RBLEarnedDaily + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.totalRBLBurned + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.RBLbalance + "</td>";
+    stringTableHTML = stringTableHTML + "<td>" + user.SpecialRBLBalance + "</td>";
     stringTableHTML = stringTableHTML + "</tr>";
   });
 
@@ -100,7 +100,7 @@ function NFTs(props) {
   let stringTableHTML = "<table className='adminTable'>";
   stringTableHTML =
     stringTableHTML +
-    "<tr><th>Name</th><th>&nbsp;Status&nbsp;</th><th>&nbsp;&nbsp;TMT Balance&nbsp;&nbsp;</th><th>&nbsp;Staked&nbsp;</th><th>&nbsp;Wallet&nbsp;</th></tr>";
+    "<tr><th>Name</th><th>&nbsp;Status&nbsp;</th><th>&nbsp;&nbsp;RBL Balance&nbsp;&nbsp;</th><th>&nbsp;Staked&nbsp;</th><th>&nbsp;Wallet&nbsp;</th></tr>";
 
   arrayFromTable.forEach((nft) => {
     stringTableHTML = stringTableHTML + "<tr>";

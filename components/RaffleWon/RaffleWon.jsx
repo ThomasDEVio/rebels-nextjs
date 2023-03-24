@@ -5,7 +5,7 @@ export default function RaffleWon(props) {
     let winner_address = props.winner.toLowerCase();
     let winners_tickets_amount = totalPlayers?.[winner_address]?.amount;
     let winners_array = [];
-  
+
     if (winner_address.length > 50) {
       //we have multiple winners
       try {

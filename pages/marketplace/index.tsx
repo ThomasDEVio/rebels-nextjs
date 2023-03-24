@@ -46,7 +46,7 @@ const Marketplace = () => {
 
   return (
     <>
-      <AdSection id={1} />
+      <AdSection id={0} />
       <Box
         sx={{
           background: {
@@ -292,7 +292,7 @@ const Marketplace = () => {
           </Box>
         </Box>
       </Box>
-      <AdSection id={2} />
+      <AdSection id={1} />
     </>
   );
 };

@@ -58,7 +58,7 @@
 .socialsContainer img {
   filter: invert(99%) sepia(0%) saturate(22%) hue-rotate(88deg) brightness(105%) contrast(100%);
 }
-.ad_section_slider {
+.addSectionSliderContainer {
   display: none;
 }
 @media (max-width: 1810px) {
@@ -69,6 +69,9 @@
     .ad_section_slider {
       margin-bottom: -50px;
     }
+  }
+  .addSectionSliderContainer{
+    display: block;
   }
   .ad_section_slider {
     position: relative;
@@ -101,4 +104,9 @@
   .ad_section_slider img {
     max-height: 190px;
   }
+}
+
+
+.ad_section_slider .socialsContainer{
+  padding-top: 0;
 }

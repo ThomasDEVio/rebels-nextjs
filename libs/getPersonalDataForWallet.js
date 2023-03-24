@@ -21,11 +21,11 @@ export default async function getPersonalDataForWallet(wallet) {
       });
       let userData = {
         wallet: wallet,
-        TMTbalance: statsForWallet?._sum?.points_balance || 0,
-        TMTEarnedDaily: statsForStaked?._sum?.points_per_period || 0,
-        SpecialTMTBalance: statsForWallet?._sum?.special_points_balance || 0,
-        totalTMTBurned: pointsBurnedForWallet?.points_burned || 0,
-        maxTMTAvailable: statsForStaked?._sum?.points_cap || 0,
+        RBLbalance: statsForWallet?._sum?.points_balance || 0,
+        RBLEarnedDaily: statsForStaked?._sum?.points_per_period || 0,
+        SpecialRBLBalance: statsForWallet?._sum?.special_points_balance || 0,
+        totalRBLBurned: pointsBurnedForWallet?.points_burned || 0,
+        maxRBLAvailable: statsForStaked?._sum?.points_cap || 0,
       };
 
       return { userData };
