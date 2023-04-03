@@ -76,7 +76,7 @@ async function createRaffleFromFields(parsedFields) {
         title: parsedFields.title,
         description: parsedFields.description,
         image: `/${sanitizedTitle}/1.webp`,
-        currency: "tmt",
+        currency: "rbl",
         extra_ad_details: JSON.stringify(extra_ad_details)
       },
     });

@@ -2,11 +2,16 @@ import { Box, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import fetchPercentageStaked from "../../libs/fetchPercentageStaked";
 
-const ProgressBar = () => {
+interface ProgressBarProps {
+  nftLists: any[]
+}
+
+const ProgressBar = (props: ProgressBarProps) => {
+  const { nftLists } = props;
   const [percentageStaked, setPercentageStaked] = useState<number>(0);
   useEffect(() => {
       fetchPercentageStaked(setPercentageStaked)
-  }, []);
+  }, [nftLists]);
   return (
     <Box sx={{
       marginTop: {

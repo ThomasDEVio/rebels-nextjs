@@ -20,6 +20,7 @@ function RaffleForm() {
       title: event.target.title.value,
       description: event.target.description.value,
       hoursDuration: event.target.hoursDuration.value,
+      external_link: event.target.external_link.value,
       price: event.target.price.value,
       ticket_cap: event.target.ticket_cap.value,
       winnersNumber: event.target.winnersNumber.value,
@@ -110,6 +111,9 @@ function RaffleForm() {
       <br />
       <label htmlFor="twitter">Twitter</label>&nbsp;
       <input type="text" id="twitter" name="twitter" placeholder="twitter link" />
+      <br /><br/>
+      <label htmlFor="external_link">External Link</label>&nbsp;
+      <input type="text" id="external_link" name="external_link" placeholder="External link" />
       <br />
       <div>
         <div style={{ maxWidth: "300px", textAlign: "center", margin: "auto" }}>
@@ -124,6 +128,7 @@ function RaffleForm() {
       <button className="defaultButton" type="submit">
         Upload raffle
       </button>
+      <br/><br/>
     </form>
   );
 }

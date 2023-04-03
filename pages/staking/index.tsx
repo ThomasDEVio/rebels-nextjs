@@ -195,7 +195,7 @@ const Staking = () => {
         >
           Staking
         </Typography>
-        <ProgressBar />
+        <ProgressBar nftLists={nftLists} />
         <StakingData wallet={wallet} />
 
         {/* Desktop  */}

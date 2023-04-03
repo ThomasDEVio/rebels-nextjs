@@ -207,8 +207,8 @@ async function refreshOwnersOfAllNFTs(which_collection) {
         continue;
       }
       if (update_nft) {
-        const points_lost = nft.points_balance;
-        const burnedPoints = await burnPointsForWallet(nft.wallet, points_lost, "NFT transfered", nft.collection, nft.token_id);
+        const points_lost = nft[0].points_balance;
+        const burnedPoints = await burnPointsForWallet(nft[0].wallet, points_lost, "NFT transfered", nft[0].collection, nft[0].token_id);
         if (burnedPoints) {
           console.log(`Updated NFT ${which_collection} ${token_id} from ${from} to ${result.owner}, points reset`);
           await prisma.logs.create({

@@ -18,6 +18,12 @@ export async function getServerSideProps() {
     },
   });
 
+  const totalPointsBurned = await prisma.burned.aggregate({
+    _sum: {
+      points_burned: true,
+    },
+  });
+
   //for each allUsers get their tmt earned, balance, spent
 
   let allUsersWithData = [];
@@ -31,23 +37,33 @@ export async function getServerSideProps() {
 
   let allNFTs = await prisma.nfts.findMany();
   return {
-    props: { allUsers: JSON.stringify(allUsersWithData), averageRBL: parseInt(averageRBL), allNFTs: JSON.stringify(allNFTs) },
+    props: {
+      allUsers: JSON.stringify(allUsersWithData),
+      averageRBL: parseInt(averageRBL),
+      allNFTs: JSON.stringify(allNFTs),
+      totalPointsBurned: totalPointsBurned._sum.points_burned,
+      totalPointsBalance: allNftsBalance._sum.points_balance
+    },
     // props:{}
   };
 }
 
 function ConnectedAdmin(props) {
-  const { allUsers, averageRBL, allNFTs } = props.props;
+  const { allUsers, averageRBL, allNFTs, totalPointsBurned,totalPointsBalance } = props.props;
 
   return (
     <div style={{ textAlign: "center" }}>
       <h1 style={{ textAlign: "center", marginTop: "100px" }}>Admin page</h1>
       <p className="text-center">Please do not modify points around 00:00 UTC!</p>
       <br />
-      <Link style={{border:"1px solid #000", padding:"5px"}} href="/admin_panel/admin">Back to admin main</Link>
-      <br/>
+      <Link style={{ border: "1px solid #000", padding: "5px" }} href="/admin_panel/admin">
+        Back to admin main
+      </Link>
+      <br />
       <div style={{ display: "inline-block", margin: "15px" }}>
         <tr>Average RBL balance: {averageRBL}</tr>
+        <tr>Total points burned: {totalPointsBurned}</tr>
+        <tr>Total points balance: {totalPointsBalance}</tr>
         {/* <tr>Median RBL balance: {medianRBL}</tr> */}
       </div>
 
@@ -116,12 +132,9 @@ function NFTs(props) {
   return parse(stringTableHTML);
 }
 export default function Admin(props) {
-
   return (
     <div className="admin_page_container">
-
-          <ConnectedAdmin props={props} />
-
+      <ConnectedAdmin props={props} />
     </div>
   );
 }

@@ -39,4 +39,7 @@
     margin-top: 10px !important;
     font-weight: normal !important;
   }
+  .MarketplaceBidHistory{
+    min-height: 30px;
+  }
 }

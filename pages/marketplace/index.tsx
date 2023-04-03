@@ -84,7 +84,7 @@ const Marketplace = () => {
           >
             marketplace
           </Typography>
-          <ProgressBar />
+          <ProgressBar nftLists={nftLists}/>
           <StakingData wallet={wallet} />
           <Box>
             <Box
@@ -178,7 +178,7 @@ const Marketplace = () => {
                         textTransform: `uppercase`,
                       }}
                     >
-                      there are no nfts to purchase{" "}
+                      No items found
                     </Typography>
                   </Box>
                 )}
@@ -281,7 +281,10 @@ const Marketplace = () => {
                               },
                             }}
                           >
-                            purchase
+                            {item.winner ? (
+                               "VIEW") : (
+                              "PURCHASE"
+                            )}
                           </Box>
                         </Box>
                       ))}
