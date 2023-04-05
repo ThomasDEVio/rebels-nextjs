@@ -15,6 +15,9 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es5",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "downlevelIteration": true
   },
   "exclude": ["node_modules2"],
