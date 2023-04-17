@@ -86,13 +86,13 @@ async function createRaffleFromFields(parsedFields) {
         ticket_cap: parseInt(parsedFields.ticket_cap),
         tickets_bought: "",
         winner: "",
-        currency: "rbl",
+        currency: process.env.NEXT_PUBLIC_CURRENCY_NAME,
         multiple_winners: parseInt(parsedFields.winnersNumber),
         extra_raffle_details: JSON.stringify(extra_raffle_details),
       },
     });
     if (raffle) {
-      console.log("raffle created");
+      console.log("raffle created ", raffle?.title);
       return true;
     } else {
       console.log("raffle not created");
@@ -113,8 +113,9 @@ function sanitizeTitle(title) {
   //make sure to remove all spaces and replace them with "_"
   // make sure it doesnt start with a number or underscore
 
-  return title
-    .replace(/[^a-zA-Z ]/g, "")
-    .replace(/\s/g, "_")
-    .toLowerCase();
+  //sanitize the title, make sure it is a valid folder name
+  let sanitizedTitle = title.replace(/[^a-zA-Z0-9 ]/g, "");
+  sanitizedTitle = sanitizedTitle.replace(/\s+/g, "_");
+  sanitizedTitle = sanitizedTitle.replace(/^[0-9_]+/, "");
+  return sanitizedTitle.toLowerCase();
 }

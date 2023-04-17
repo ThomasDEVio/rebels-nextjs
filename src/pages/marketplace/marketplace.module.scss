@@ -1,3 +1,5 @@
 .customScroll > div{
-    margin-bottom: auto!important;
-  }
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

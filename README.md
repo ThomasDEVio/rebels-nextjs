@@ -8,3 +8,7 @@ Rebels Website is built with NextJS, based on React.
 --about page bug on full screen 49 inch
 
 reduce bundle size
+
+
+--error if image too large
+--reorder marketplace with old raffles last

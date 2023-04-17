@@ -202,6 +202,7 @@ const Marketplace = () => {
                         ss: `none`,
                       },
                       borderRadius: `0px 0px 5px 5px`,
+                      alignItems: `stretch`,
                     }}
                     className={styles.customScroll}
                   >

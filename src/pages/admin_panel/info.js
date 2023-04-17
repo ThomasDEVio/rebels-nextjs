@@ -56,7 +56,7 @@ function ConnectedAdmin(props) {
       <h1 style={{ textAlign: "center", marginTop: "100px" }}>Admin page</h1>
       <p className="text-center">Please do not modify points around 00:00 UTC!</p>
       <br />
-      <Link style={{ border: "1px solid #000", padding: "5px" }} href="/admin_panel/admin">
+      <Link style={{ border: "1px solid #000", padding: "5px" }} href="/admin_panel/">
         Back to admin main
       </Link>
       <br />

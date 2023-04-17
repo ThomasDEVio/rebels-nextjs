@@ -73,6 +73,7 @@ function RaffleForm() {
       <br />
       <br />
       <label htmlFor="description">Description</label>&nbsp;
+      <h5>You can use HTML tags such as {'<b>bold_text</b>, <i>italic_text</i>'}</h5>
       <br />
       <textarea type="text" style={{ width: "400px", height: "300px" }} id="description" name="description" placeholder="Description"></textarea>
       <br />
