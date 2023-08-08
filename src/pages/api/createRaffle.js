@@ -84,6 +84,7 @@ async function createRaffleFromFields(parsedFields) {
         finish_time: (unixTime + parsedFields.hoursDuration * 3600).toString(),
         price: parseInt(parsedFields.price),
         ticket_cap: parseInt(parsedFields.ticket_cap),
+        ticket_maxsupply: parseInt(parsedFields.ticket_maxsupply),
         tickets_bought: "",
         winner: "",
         currency: process.env.NEXT_PUBLIC_CURRENCY_NAME,

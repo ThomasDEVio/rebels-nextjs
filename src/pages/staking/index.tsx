@@ -4,6 +4,7 @@ import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import StakingData from "../../components/StakingData/StakingData";
 import StakingModal from "../../components/StakingModal/StakingModal";
 import "./staking.module.scss";
+import sleep from "../../libs/sleep";
 
 import { useWallet } from "@noahsaso/cosmodal";
 import fetchAllNFTs from "../../libs/fetchAllNFTs";
@@ -33,10 +34,12 @@ const Staking = () => {
   const [unstakedLists, setUnstakedLists] = useState<any[]>([]);
   const [stakedLists, setStakedLists] = useState<any[]>([]);
   const [isOpenModal, setOpenModal] = useState(false);
+  const [unstakeModalData, setUnstakeModalData] = useState<any>({}); //data for unstake modal
   const [isModalStake, setModalStake] = useState({
     isStake: false,
     isStakeAll: false,
     isUnStake: false,
+    isUnStakeConfirmation: false,
     isUnStakeAll: false,
   });
   const [unstakeAllConfirmation, setUnstakeAllConfirmation] = useState(false);
@@ -130,6 +133,7 @@ const Staking = () => {
       setModalStake({
         isUnStake: false,
         isUnStakeAll: false,
+        isUnStakeConfirmation: false,
         isStakeAll: false,
         isStake: true,
       });
@@ -145,9 +149,11 @@ const Staking = () => {
   async function handleUnstake(item: any) {
     const unstakingResponse = await unstakeNFTs(item, wallet);
     if (unstakingResponse.status === "success") {
+      await sleep(400);
       setOpenModal(true);
       setModalStake({
         isUnStake: true,
+        isUnStakeConfirmation: false,
         isUnStakeAll: false,
         isStakeAll: false,
         isStake: false,
@@ -160,6 +166,19 @@ const Staking = () => {
       console.log(unstakingResponse.message);
     }
   }
+
+  async function openUnstakeModal(item: any) {
+    setUnstakeModalData(item);
+    setOpenModal(true);
+    setModalStake({
+      isUnStake: false,
+      isUnStakeConfirmation: true,
+      isUnStakeAll: false,
+      isStakeAll: false,
+      isStake: false,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -196,7 +215,7 @@ const Staking = () => {
         >
           Staking
         </Typography>
-        <ProgressBar nftLists={nftLists} />
+        <ProgressBar filteredNftList={nftLists} />
         <StakingData wallet={wallet} />
 
         {/* Desktop  */}
@@ -412,6 +431,7 @@ const Staking = () => {
                   setOpenModal(true);
                   setModalStake({
                     isUnStakeAll: true,
+                    isUnStakeConfirmation: false,
                     isStakeAll: false,
                     isUnStake: false,
                     isStake: false,
@@ -547,7 +567,7 @@ const Staking = () => {
                           </Box>
                           <Box
                             onClick={() => {
-                              handleUnstake(item);
+                              openUnstakeModal(item);
                             }}
                             sx={{
                               background: `#333333`,
@@ -863,7 +883,7 @@ const Staking = () => {
                           </Box>
                           <Box
                             onClick={() => {
-                              handleUnstake(item);
+                              openUnstakeModal(item);
                             }}
                             sx={{
                               background: `#333333`,
@@ -956,6 +976,7 @@ const Staking = () => {
               setModalStake({
                 isUnStakeAll: true,
                 isStakeAll: false,
+                isUnStakeConfirmation: false,
                 isUnStake: false,
                 isStake: false,
               });
@@ -988,6 +1009,8 @@ const Staking = () => {
         handleUnstakeAll={handleUnstakeAll}
         setUnstakeAllConfirmation={setUnstakeAllConfirmation}
         isModalStake={isModalStake}
+        unstakeModalData={unstakeModalData}
+        setUnstakeModalData={setUnstakeModalData}
       />
     </Box>
   );

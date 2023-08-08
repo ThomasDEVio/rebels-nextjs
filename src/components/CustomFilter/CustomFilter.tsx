@@ -56,6 +56,7 @@ const CustomFilter = (props: any) => {
     const res = menuList.map((menu: any, idx: any) => {
       return index === idx ? { ...menu, isCheck: !menu.isCheck } : menu;
     });
+    console.log(res)
 
     setMenuList([...res]);
   };

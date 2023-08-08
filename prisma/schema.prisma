@@ -17,6 +17,7 @@ model marketplace {
   finish_time          String  @db.VarChar(50)
   price                Int     @db.MediumInt
   ticket_cap           Int     @db.MediumInt
+  ticket_maxsupply     Int     @db.MediumInt
   currency             String  @db.VarChar(10)
   winner               String  @db.Text
   multiple_winners     Int?    @db.SmallInt
@@ -58,12 +59,14 @@ model nfts {
   @@index([token_id], map: "token_id")
 }
 
-model logs {
-  id          Int      @id @default(autoincrement())
-  log_type    String   @db.VarChar(50)
-  log_message String   @db.VarChar(5000)
-  log_data    Json?
-  log_time    DateTime @default(now()) @db.Timestamp(0)
+model ads {
+  id               Int     @id @default(autoincrement())
+  type             String  @db.VarChar(20)
+  title            String  @unique(map: "title") @db.VarChar(50)
+  description      String  @db.VarChar(5000)
+  image            String  @db.VarChar(500)
+  currency         String  @db.VarChar(10)
+  extra_ad_details String? @db.LongText
 }
 
 model burned {
@@ -73,12 +76,10 @@ model burned {
   latest_burn_date DateTime @default(now()) @db.Timestamp(0)
 }
 
-model ads {
-  id               Int     @id @default(autoincrement())
-  type             String  @db.VarChar(20)
-  title            String  @unique(map: "title") @db.VarChar(50)
-  description      String  @db.VarChar(5000)
-  image            String  @db.VarChar(500)
-  currency         String  @db.VarChar(10)
-  extra_ad_details String? @db.LongText
+model logs {
+  id          Int      @id @default(autoincrement())
+  log_type    String   @db.VarChar(50)
+  log_message String   @db.VarChar(5000)
+  log_data    Json?
+  log_time    DateTime @default(now()) @db.Timestamp(0)
 }

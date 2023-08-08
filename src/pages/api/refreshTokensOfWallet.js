@@ -9,6 +9,7 @@ export default async function handle(req, res) {
     return SigningCosmWasmClient.connect("https://rpc.stargaze-apis.com/");
   };
 
+  console.log("refreshTokensOfWallet api called")
   let Client = await createQueryClient();
   const contract = initContract(Client, "stars");
 
@@ -134,7 +135,7 @@ export default async function handle(req, res) {
           }
           if (newOwner == wallet) {
             console.log("Error1, new owner is the same as old owner for token: ", token_id, " in collection: ", collection, " for wallet: ", wallet);
-            continue;
+            // continue;
           }
           console.log("Updating token: ", token_id, " in collection: ", collection, " for wallet: ", wallet);
           let updatedToken = await prisma.nfts.updateMany({
@@ -208,8 +209,9 @@ export default async function handle(req, res) {
                 collection,
                 " for wallet: ",
                 wallet
+                , " newOwner: ", newOwner
               );
-              continue;
+              // continue;
             }
             console.log("Updating token: ", token_id, " in collection: ", collection, " for wallet: ", wallet);
             let updatedToken = await prisma.nfts.updateMany({

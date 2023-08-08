@@ -25,7 +25,7 @@ const SlickComponent = ({ children }: any) => {
       responsive={{
         desktop: {
           breakpoint: {
-            max: 3000,
+            max: 9999,
             min: 1024,
           },
           items: 3,

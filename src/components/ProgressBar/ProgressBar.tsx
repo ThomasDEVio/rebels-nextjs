@@ -3,15 +3,15 @@ import { useEffect, useState } from 'react'
 import fetchPercentageStaked from "../../libs/fetchPercentageStaked";
 
 interface ProgressBarProps {
-  nftLists: any[]
+  filteredNftList: any[]
 }
 
 const ProgressBar = (props: ProgressBarProps) => {
-  const { nftLists } = props;
+  const { filteredNftList } = props;
   const [percentageStaked, setPercentageStaked] = useState<number>(0);
   useEffect(() => {
       fetchPercentageStaked(setPercentageStaked)
-  }, [nftLists]);
+  }, [filteredNftList]);
   return (
     <Box sx={{
       marginTop: {

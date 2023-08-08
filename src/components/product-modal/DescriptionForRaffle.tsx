@@ -18,6 +18,7 @@ export default function DescriptionForRaffle(props: any) {
   return (
     <>
       <Typography variant="h5">Description</Typography>
+      <br/>
       <Typography variant="h5" sx={{ fontWeight: "400", lineHeight: "1.6rem", marginTop: "10px" }} className={styles.descriptionContainer}>
         {parse(object.description)}
         {/* <a href="https://dyno.gg/form/9b51c825">https://dyno.gg/form/9b51c825</a> */}

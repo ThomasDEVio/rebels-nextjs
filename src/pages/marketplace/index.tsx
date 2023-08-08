@@ -9,11 +9,11 @@ import { ProductModal } from "../../components";
 import styles from "./marketplace.module.scss";
 import { useWallet } from "@noahsaso/cosmodal";
 import fetchAllMarketplace from "../../libs/fetchAllMarketplace";
-import {AdSection,AdSectionSlider} from "../../components/AdSection/AdSection";
+import { AdSection, AdSectionSlider } from "../../components/AdSection/AdSection";
 
 export async function getServerSideProps() {
   fetch(process.env.NEXT_PUBLIC_WHOLEPATH_FETCH + "/api/checkRaffles");
-  return {props:{}};
+  return { props: {} };
 }
 
 const Marketplace = () => {
@@ -21,8 +21,10 @@ const Marketplace = () => {
   let wallet = address;
   const [isOpenModal, setOpen] = useState(false);
   const [nftLists, setNftLists] = useState<any[]>([]);
+  const [filteredNftList, setFilteredNftList] = useState<any[]>([]);
   const [menuList, setMenuList] = useState([
     { id: 0, name: "raffle", isCheck: true },
+    { id: 1, name: "active", isCheck: true },
     // { id: 1, name: `Rebels`, isCheck: true },
     // { id: 2, name: `Wolf Hunters`, isCheck: true },
     // { id: 3, name: 'TSAS', isCheck: true },
@@ -30,20 +32,32 @@ const Marketplace = () => {
     // { id: 5, name: `Fragments`, isCheck: true },
   ]);
   const [object, setObject] = useState();
-  const [nftShowlist, setNftShowList] = useState(false);
+  // const [nftShowlist, setNftShowList] = useState(false);
 
   useEffect(() => {
     fetchAllMarketplace(setNftLists);
   }, []);
 
+  // useEffect(() => {
+  //   if (nftLists.filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck).length) {
+  //     setNftShowList(true);
+  //   } else {
+  //     setNftShowList(false);
+  //   }
+  // }, [nftLists, menuList]);
+
   useEffect(() => {
-    if (nftLists.filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck).length) {
-      setNftShowList(true);
+    // setFilteredNftList(nftLists)
+    //find out if menu
+    const activeRaffles = menuList.find((item) => item.name === "active")?.isCheck;
+    //item.finish_time is unix timestamp
+    //
+    if (activeRaffles) {
+      setFilteredNftList(nftLists.filter((item: any) => !item.finish_time || item.finish_time > Date.now() / 1000 - 86400));
     } else {
-      setNftShowList(false);
+      setFilteredNftList(nftLists.filter((item: any) => item.finish_time));
     }
   }, [nftLists, menuList]);
-
   return (
     <>
       <AdSection id={0} />
@@ -67,7 +81,7 @@ const Marketplace = () => {
             pb: 3,
           }}
         >
-        <AdSectionSlider />
+          <AdSectionSlider />
           <Typography
             sx={{
               display: {
@@ -84,7 +98,7 @@ const Marketplace = () => {
           >
             marketplace
           </Typography>
-          <ProgressBar nftLists={nftLists}/>
+          <ProgressBar filteredNftList={filteredNftList} />
           <StakingData wallet={wallet} />
           <Box>
             <Box
@@ -127,7 +141,7 @@ const Marketplace = () => {
                     color: `white`,
                   }}
                 >
-                  {nftLists.length} Items
+                  {filteredNftList.length} Items
                 </Typography>
                 <Box
                   sx={{
@@ -137,8 +151,8 @@ const Marketplace = () => {
                     gap: `8px`,
                   }}
                 >
-                  <CustomFilter nftLists={nftLists} menuList={menuList} setMenuList={setMenuList} setNftLists={setNftLists} />
-                  <CustomSort nftLists={nftLists} setNftLists={setNftLists} />
+                  <CustomFilter menuList={menuList} setMenuList={setMenuList} />
+                  <CustomSort filteredNftList={filteredNftList} setFilteredNftList={setFilteredNftList} />
                 </Box>
               </Box>
 
@@ -156,11 +170,11 @@ const Marketplace = () => {
                   position: `relative`,
                 }}
               >
-                {!nftShowlist && (
+                {!filteredNftList.filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck).length && (
                   <Box
                     sx={{
                       minHeight: {
-                        sm: `685px`,
+                        // sm: `685px`,
                         ss: `52vh`,
                       },
                       borderRadius: `0px 0px 5px 5px`,
@@ -175,14 +189,13 @@ const Marketplace = () => {
                         fontFamily: "Montserrat",
                         fontWeight: 800,
                         fontSize: `17px`,
-                        textTransform: `uppercase`,
                       }}
                     >
-                      No items found
+                      No items found, please change filters
                     </Typography>
                   </Box>
                 )}
-                {nftShowlist && (
+                {filteredNftList.filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck).length && (
                   <Box
                     sx={{
                       display: `flex`,
@@ -194,7 +207,7 @@ const Marketplace = () => {
                         ss: `4%`,
                       },
                       height: {
-                        sm: `685px`,
+                        // sm: `685px`,
                         ss: `auto`,
                       },
                       overflow: {
@@ -206,7 +219,7 @@ const Marketplace = () => {
                     }}
                     className={styles.customScroll}
                   >
-                    {nftLists
+                    {filteredNftList
                       .filter((item: any) => menuList.find((menu) => menu.name === item.type)?.isCheck)
                       .map((item: any, idx: any) => (
                         <Box
@@ -282,10 +295,7 @@ const Marketplace = () => {
                               },
                             }}
                           >
-                            {item.winner ? (
-                               "VIEW") : (
-                              "PURCHASE"
-                            )}
+                            {item.winner ? "VIEW" : "PURCHASE"}
                           </Box>
                         </Box>
                       ))}

@@ -4,13 +4,27 @@ import styles from "./fullWidthForm.module.css";
 /* eslint-disable react/no-unstable-nested-components  */
 export default function FullWidthNumberForm(props) {
   // const [count, setCount] = useState(1);
-  const { ticket_cap, autoFocus, setQuantity, quantity } = props;
+  const { autoFocus, setQuantity, quantity, object } = props;
 
   function Child(props) {
-    const { ticket_cap } = props;
+    const { object } = props;
+    const { ticket_cap, ticket_maxsupply } = object;
+
+    let totalPlayers,
+      totalTicketsPurchased = 0;
+
+    try {
+      totalPlayers = JSON.parse(object?.tickets_bought);
+      Object.keys(totalPlayers).forEach(function (key) {
+        totalTicketsPurchased += totalPlayers[key].amount;
+      });
+    } catch (error) {
+      totalPlayers = {};
+    }
+
     const decrement = useCallback(
       () =>
-      setQuantity((oldCount) => {
+        setQuantity((oldCount) => {
           if (oldCount <= 1) {
             return oldCount;
           }
@@ -20,16 +34,16 @@ export default function FullWidthNumberForm(props) {
     );
     const increment = useCallback(
       () =>
-      setQuantity((oldCount) => {
-          if (ticket_cap > 0) {
-            if (oldCount >= ticket_cap) {
+        setQuantity((oldCount) => {
+          if (ticket_cap > 0 || ticket_maxsupply > 0) {
+            if (oldCount >= ticket_cap || (ticket_maxsupply > 0 && oldCount >= ticket_maxsupply - totalTicketsPurchased)) {
               return oldCount;
             }
             return oldCount + 1;
           }
           return oldCount + 1;
         }),
-      [ticket_cap]
+      [ticket_cap, ticket_maxsupply, totalTicketsPurchased]
     );
 
     return (
@@ -44,7 +58,7 @@ export default function FullWidthNumberForm(props) {
             onChange={(e) => setQuantity(parseInt(e.target.value))}
             name="item_amount"
             min="1"
-            max={ticket_cap}
+            max={ticket_cap > ticket_maxsupply && ticket_maxsupply > 0 ? ticket_maxsupply : ticket_cap}
             defaultValue={quantity}
             required
           />
@@ -65,5 +79,5 @@ export default function FullWidthNumberForm(props) {
       </div>
     );
   }
-  return <Child ticket_cap={ticket_cap} />;
+  return <Child object={object} />;
 }

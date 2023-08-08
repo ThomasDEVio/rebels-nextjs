@@ -20,7 +20,7 @@
     "@keplr-wallet/stores": "^0.11.49",
     "@mui/material": "^5.10.1",
     "@noahsaso/cosmodal": "^0.8.1",
-    "@prisma/client": "4.8.0",
+    "@prisma/client": "^4.8.0",
     "@walletconnect/web3-provider": "^1.8.0",
     "cookies-next": "^2.1.1",
     "ethers": "^5.7.2",

@@ -59,6 +59,20 @@ async function handleBuyTicketsForUser(wallet, amount, title) {
       };
     }
   }
+  if (previousValue.ticket_maxsupply){
+    let ticket_maxsupply = parseInt(previousValue.ticket_maxsupply);
+    const currently_sold_tickets = Object.values(previousData).reduce((a, b) => a + b.amount, 0);
+
+    if(ticket_maxsupply < currently_sold_tickets + parseInt(amount)){
+      if(ticket_maxsupply <= currently_sold_tickets){
+        return { status: "warning", message: "Amount too large, max supply reached, you can't buy anymore!" };
+      }
+      return {
+        status: "warning",
+        message: "Amount too large, max supply reached, you may only buy " + (ticket_maxsupply - currently_sold_tickets) + " more tickets!",
+      };
+    }
+  }
   var startTime = performance.now();
   let spendPointsResponse = await spendPoints(wallet, pointsToSpend);
 

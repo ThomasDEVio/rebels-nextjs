@@ -22,7 +22,7 @@ const style = {
 };
 
 const CustomModal = (props: any) => {
-  const { isOpenModal, closeModal, isModalStake,setUnstakeAllConfirmation } = props;
+  const { isOpenModal, closeModal, isModalStake, setUnstakeAllConfirmation, handleUnstake, unstakeModalData, setUnstakeModalData } = props;
 
   useEffect(() => {
     //close modal after 2 seconds
@@ -32,8 +32,14 @@ const CustomModal = (props: any) => {
       }, 1000);
       return () => clearTimeout(timer);
     }
-
   }, [isModalStake, closeModal]);
+
+  useEffect(() => {
+    if(!unstakeModalData && isModalStake.isUnStakeConfirmation){
+      closeModal();
+    }
+    console.log("unstakeModalData", unstakeModalData);
+  }, [unstakeModalData, closeModal, isModalStake.isUnStakeConfirmation]);
 
   return (
     <Modal
@@ -63,7 +69,13 @@ const CustomModal = (props: any) => {
             {isModalStake.isUnStake && `Your NFT has been unstaked successfully`}
           </Typography>
           <div style={{ color: "white", textAlign: "center" }}>
-            {isModalStake.isUnStakeAll && <UnstakeAllSection setUnstakeAllConfirmation={setUnstakeAllConfirmation}/>}
+            {isModalStake.isUnStakeAll && <UnstakeAllSection setUnstakeAllConfirmation={setUnstakeAllConfirmation} />}
+          </div>
+
+          <div style={{ color: "white", textAlign: "center" }}>
+            {isModalStake.isUnStakeConfirmation && (
+              <UnstakeSection handleUnstake={handleUnstake} unstakeModalData={unstakeModalData} setUnstakeModalData={setUnstakeModalData} />
+            )}
           </div>
         </Box>
       </Fade>
@@ -72,15 +84,45 @@ const CustomModal = (props: any) => {
 };
 export default CustomModal;
 
-
-function UnstakeAllSection(props:any) {
+function UnstakeAllSection(props: any) {
   const { setUnstakeAllConfirmation } = props;
   return (
     <div>
-      <h2 className="yellowHeading">warning</h2>
-      <h5>You are about to unstake all your NFTs</h5>
+      <h2 className="yellowHeading">Warning</h2>
+      <h5 style={{lineHeight:"20px"}}>
+        Are you sure you want to unstake all your NFTs?
+        <br />
+        <br />
+        All your NFTs will be unstaked immediately and you will lose all RBL points accumulated!
+      </h5>
       <div>
         <button onClick={() => setUnstakeAllConfirmation(true)} className="yellowButton">
+          Confirm
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function UnstakeSection(props: any) {
+  const { handleUnstake, setUnstakeModalData, unstakeModalData } = props;
+  return (
+    <div>
+      <h2 className="yellowHeading">Warning</h2>
+      <h5 style={{lineHeight:"20px"}}>
+        Are you sure you want to unstake?
+        <br />
+        <br />
+        Your NFT will be unstaked immediately and you will lose all RBL points accumulated for that NFT!
+      </h5>
+      <div>
+        <button
+          onClick={() => {
+            handleUnstake(unstakeModalData);
+            setUnstakeModalData();
+          }}
+          className="yellowButton"
+        >
           Confirm
         </button>
       </div>

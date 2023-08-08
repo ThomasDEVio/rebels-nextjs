@@ -23,6 +23,7 @@ function RaffleForm() {
       external_link: event.target.external_link.value,
       price: event.target.price.value,
       ticket_cap: event.target.ticket_cap.value,
+      ticket_maxsupply: event.target.ticket_maxsupply.value,
       winnersNumber: event.target.winnersNumber.value,
       attributes: event.target.attributes.value,
       discord: event.target.discord.value,
@@ -88,6 +89,10 @@ function RaffleForm() {
       <br />
       <label htmlFor="ticket_cap">Tickets cap</label>&nbsp;
       <input type="text" id="ticket_cap" name="ticket_cap" placeholder="Max tickets cap" defaultValue="1000" />
+      <br />
+      <br />
+      <label htmlFor="ticket_maxsupply">Tickets max supply</label>&nbsp;
+      <input type="text" id="ticket_maxsupply" name="ticket_maxsupply" placeholder="Max tickets cap" defaultValue="1000" />
       <br />
       <br />
       <label htmlFor="winnersNumber">Number of winners</label>&nbsp;

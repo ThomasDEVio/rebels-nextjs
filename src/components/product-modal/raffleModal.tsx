@@ -60,6 +60,10 @@ export default function RaffleModal(props: any) {
       title: "Tickets sold",
       value: totalTicketsPurchased,
     },
+    {
+      title: "Tickets Supply",
+      value: object.ticket_maxsupply,
+    },
   ];
 
   return (
@@ -73,6 +77,7 @@ export default function RaffleModal(props: any) {
             </Box>
             <Box className={styles.hidden_block_wrapper}>
               {modal_head_text.map((item, idx) => {
+                if(item.title == "Tickets Supply" && item.value === 0) return null;
                 return (
                   <Box key={idx} className={styles.hidden_card}>
                     <Typography variant="h7" sx={{ color: "#FFC000" }}>
@@ -110,6 +115,7 @@ export default function RaffleModal(props: any) {
               </Box>
               <Box className={styles.rectangle150}>
                 {modal_head_text.map((item, idx) => {
+                if(item.title == "Tickets Supply" && item.value === 0) return null;
                   return (
                     <React.Fragment key={idx}>
                       {idx != 0 && <div className={styles.line}></div>}
